@@ -92,11 +92,13 @@ figcaption b{font-family:'Stretch Pro';font-weight:400;margin-right:8px}
 @keyframes inR{from{transform:translateX(102%)}to{transform:none}}
 .s.on .anP{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0ms)}
 @keyframes pop{from{transform:scale(0)}to{transform:none}}
-.s.on .gf{animation:spin 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:.25s;transform-origin:center}
-@keyframes spin{from{transform:rotate(-90deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+.s.on .gp{animation:gp 1.25s cubic-bezier(.16,1,.3,1) both}
+@keyframes gp{from{transform:translate(var(--x),var(--y));opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+.s.on .lgp{animation:lgp .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes lgp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 .drift{animation:drift 24s linear infinite}
 @keyframes drift{to{transform:translateX(-300.54px)}}
-@media (prefers-reduced-motion:reduce){.s.on .an,.s.on .anL,.s.on .anR,.s.on .anP,.s.on .gf,.drift{animation:none}}
+@media (prefers-reduced-motion:reduce){.s.on .an,.s.on .anL,.s.on .anR,.s.on .anP,.s.on .gp,.s.on .lgp,.drift{animation:none}}
 /* sobreposições */
 #nav{position:fixed;inset:0;pointer-events:none}
 #intro,#idx,#rot{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;text-align:center;font-size:16px}
@@ -610,7 +612,7 @@ body:hover #bar,#bar:focus-within{opacity:1}
 <section class="s" data-t="Contracapa">
   <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center">
     <svg class="gf" width="230" height="230" aria-hidden="true"><use href="#graf"/></svg>
-    <svg width="62" height="119" role="img" aria-label="Projetemos"><use href="#logo" fill="#fff"/></svg>
+    <svg class="lgo" width="62" height="119" viewBox="713.65 65.32 38.66 74.37" role="img" aria-label="Projetemos" fill="#fff"></svg>
   </div>
   <div style="position:absolute;left:0;right:0;bottom:58px;text-align:center;font-size:26px;font-weight:700">projetemos.org</div>
 </section>
@@ -789,6 +791,21 @@ S.forEach(s => {
   s.querySelectorAll(ANSEL).forEach(e => { if (!picked.some(p => p.contains(e)) && !e.closest('.hd,.ft')) picked.push(e); });
   picked.forEach((e, k) => { e.classList.add('an'); e.style.setProperty('--d', Math.min(k * 70, 900) + 'ms'); });
 });
+
+// grafema e logo montados peça por peça, como a célula da padronagem
+{
+  const GP = [...document.querySelectorAll('#graf path')].map(p => p.getAttribute('d'));
+  const OFF = [[0, 340], [0, -340], [340, 0], [-340, 0]];
+  document.querySelectorAll('svg.gf').forEach(svg => {
+    svg.setAttribute('viewBox', '1288.1 815.33 220.98 220.98');
+    svg.style.overflow = 'visible';
+    svg.innerHTML = GP.map((d, k) => `<path class="gp" d="${d}" style="--x:${OFF[k][0]}px;--y:${OFF[k][1]}px;animation-delay:${200 + k * 320}ms"/>`).join('');
+  });
+  const LP = [...document.querySelectorAll('#logo path')].map(p => p.getAttribute('d'));
+  document.querySelectorAll('svg.lgo').forEach(svg => {
+    svg.innerHTML = LP.map((d, k) => `<path class="lgp" d="${d}" style="animation-delay:${1500 + k * 60}ms"/>`).join('');
+  });
+}
 
 // animação da padronagem (página 2)
 {
