@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de Projecionismo Urbano</title>
+<style>
+/* VOICE: manual de rua, direto, em preto e branco
+   IDEA: o livreto A5 virado tela de projeção, página por página
+   PICTURE: KV da capa, padronagem, grafema e fotos das ações da rede
+   COLOUR and TYPE: só preto e branco, Stretch Pro nos títulos, Helvetica Neue no apoio
+   LAYOUT: palco fixo 1920×1080 escalado, uma página por slide, alternando preto e branco */
+@font-face{font-family:'Stretch Pro';src:url(fonts/StretchPro.ttf) format('truetype');font-display:block}
+@font-face{font-family:HN;font-weight:400;src:url(fonts/hn-regular.ttf) format('truetype');font-display:block}
+@font-face{font-family:HN;font-weight:700;src:url(fonts/hn-bold.ttf) format('truetype');font-display:block}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color-scheme:dark}
+body{font-family:HN,'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;touch-action:pan-y}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.s{position:absolute;inset:0;padding:150px 110px 130px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;overflow:hidden;font-size:27px;line-height:1.42}
+.s.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.s.k{background:#000;color:#fff}.s.w{background:#fff;color:#000}
+.hd,.ft{position:absolute;left:110px;right:110px;display:flex;justify-content:space-between;align-items:baseline;text-transform:uppercase}
+.hd{top:62px}.ft{bottom:58px}
+.hd b,.ft b{font-family:'Stretch Pro';font-weight:400;font-size:17px;letter-spacing:.02em}
+.hd span{font-size:19px;font-weight:700;letter-spacing:.08em}
+.ft span{font-size:20px;font-variant-numeric:tabular-nums}
+.st{font-family:'Stretch Pro';font-weight:400;text-transform:uppercase;line-height:1.02;margin:0}
+h2.st{font-size:58px;letter-spacing:-.01em}
+.g2{display:grid;grid-template-columns:600px 1fr;gap:90px}
+.g2>.tt{display:flex;flex-direction:column;gap:34px}
+.lead{font-size:31px;line-height:1.36;font-weight:700;margin:0;max-width:560px}
+.it{display:grid;grid-template-columns:250px 1fr;gap:36px;margin-bottom:30px}
+.it>h4{margin:0;font-size:25px;line-height:1.25}
+.it p{margin:0 0 10px}.it p:last-child{margin-bottom:0}
+.lv{display:inline-block;margin-top:10px;font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border:2px solid currentColor}
+.k .lv.a{background:#fff;color:#000;border-color:#fff}.w .lv.a{background:#000;color:#fff;border-color:#000}
+.box{border:3px solid currentColor;padding:24px 30px;margin:6px 0 14px}
+.box i{font-style:normal;font-family:'Stretch Pro';font-size:15px;letter-spacing:.04em;display:block;margin-bottom:10px}
+.box strong{display:block;font-size:36px;line-height:1.15;margin-bottom:8px}
+.box p{margin:0;font-size:23px}
+.note{font-size:21px;opacity:.8}
+ul.dots{list-style:none;margin:0;padding:0}
+ul.dots li{position:relative;padding-left:30px;margin-bottom:8px}
+ul.dots li::before{content:'';position:absolute;left:0;top:.5em;width:12px;height:12px;background:currentColor}
+ol.num{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.num li{counter-increment:n;position:relative;padding-left:62px;margin-bottom:12px}
+ol.num li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;font-family:'Stretch Pro';font-size:20px;top:.2em}
+table{border-collapse:collapse;width:100%;font-size:24px}
+th{text-align:left;font-size:17px;letter-spacing:.06em;text-transform:uppercase;padding:0 0 10px}
+td{padding:14px 20px 14px 0;vertical-align:top;border-top:2px solid currentColor}
+td:first-child{font-weight:700;white-space:nowrap;width:240px}
+.cols{display:grid;gap:28px}
+.card{border:3px solid currentColor;padding:22px 26px;font-size:23px;line-height:1.38}
+.card h5{margin:0 0 10px;font-size:25px}
+.k .inv{background:#fff;color:#000;border-color:#fff}.w .inv{background:#000;color:#fff;border-color:#000}
+.k .btn2{background:#fff;color:#000}.w .btn2{background:#000;color:#fff}
+.k .pad rect{fill:url(#padW)}.w .pad rect{fill:url(#padK)}
+figure{margin:0}figure img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+figcaption{font-size:20px;line-height:1.35;margin-top:12px}
+figcaption b{font-family:'Stretch Pro';font-weight:400;margin-right:8px}
+/* abertura de parte */
+.op .pad{position:absolute;left:0;right:0;top:0;height:300px}
+.op .pad svg{width:100%;height:100%;display:block}
+.op .big{position:absolute;left:110px;top:390px;width:960px}
+.op .num{font-family:'Stretch Pro';font-size:210px;line-height:.9}
+.op h2.st{font-size:84px;margin:26px 0 30px}
+.op .big p{font-size:31px;font-weight:700;line-height:1.36;margin:0;max-width:820px}
+.op .poem{position:absolute;right:110px;top:420px;width:560px;font-family:'Stretch Pro';font-size:40px;line-height:1.25;text-transform:uppercase}
+.op .hist{position:absolute;right:110px;bottom:140px;width:560px;font-size:23px;line-height:1.4}
+.op .hist b{display:block;font-size:17px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.gf{display:block;fill:currentColor}
+/* checklist */
+.ck{display:flex;align-items:flex-start;gap:14px;font-size:23px;line-height:1.3;cursor:pointer;padding:6px 0}
+.ck input{appearance:none;color:inherit;background:transparent;flex:none;width:30px;height:30px;border:3px solid currentColor;margin:0;cursor:pointer;display:grid;place-content:center}
+.ck input:checked::after{content:'';width:16px;height:16px;background:currentColor}
+.ck input:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* calculadora */
+.calc label{display:grid;gap:8px;font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.calc input,.calc select{font:700 34px HN,Helvetica,Arial,sans-serif;padding:12px 16px;border:3px solid currentColor;background:transparent;color:inherit;width:100%;border-radius:0}
+.calc option{color:#000;background:#fff}
+.calc input:focus-visible,.calc select:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.res{display:grid;grid-template-columns:1fr auto;gap:0 30px;align-items:stretch}.res dt{display:flex;align-items:center}
+.res dt{font-size:24px;padding:16px 0;border-top:2px solid currentColor}
+.res dd{margin:0;font-family:'Stretch Pro';font-size:40px;text-align:right;padding:16px 0;border-top:2px solid currentColor;white-space:nowrap}
+/* animações de entrada */
+.s.on .an{animation:up .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.s.on .anL{animation:inL .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes inL{from{transform:translateX(-102%)}to{transform:none}}
+.s.on .anR{animation:inR .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+@keyframes inR{from{transform:translateX(102%)}to{transform:none}}
+.s.on .anP{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0ms)}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.s.on .gf{animation:spin 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:.25s;transform-origin:center}
+@keyframes spin{from{transform:rotate(-90deg) scale(.5);opacity:0}to{transform:none;opacity:1}}
+.drift{animation:drift 24s linear infinite}
+@keyframes drift{to{transform:translateX(-300.54px)}}
+@media (prefers-reduced-motion:reduce){.s.on .an,.s.on .anL,.s.on .anR,.s.on .anP,.s.on .gf,.drift{animation:none}}
+/* sobreposições */
+#nav{position:fixed;inset:0;pointer-events:none}
+#intro,#idx,#rot{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;text-align:center;font-size:16px}
+#intro[hidden],#idx[hidden],#rot[hidden]{display:none}
+.hint{display:flex;align-items:center;gap:14px}
+kbd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:2px solid #fff;font:700 15px HN,Helvetica,Arial,sans-serif}
+.btn{font:700 16px HN,Helvetica,Arial,sans-serif;color:#000;background:#fff;border:0;padding:14px 28px;min-height:48px;cursor:pointer;margin-top:12px}
+.btn:focus-visible,.ib:focus-visible,#idx a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#intro .st{font-size:clamp(22px,4vw,44px);text-align:center;line-height:1.1}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:10;display:flex;gap:6px;opacity:0;transition:opacity .3s}
+body:hover #bar,#bar:focus-within{opacity:1}
+.ib{width:44px;height:44px;border:2px solid #fff;background:#000;color:#fff;font:700 18px HN,Helvetica,Arial,sans-serif;cursor:pointer;display:grid;place-items:center}
+#idx{justify-content:flex-start;overflow-y:auto;align-items:stretch;text-align:left}
+#idx .top{display:flex;justify-content:space-between;align-items:center;max-width:1100px;width:100%;margin:0 auto}
+#idx ol{list-style:none;margin:0 auto;padding:0;max-width:1100px;width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px}
+#idx a{display:flex;gap:12px;padding:14px 12px;color:#fff;text-decoration:none;border:2px solid #333;font-size:15px;min-height:48px;align-items:baseline}
+#idx a:hover,#idx a[aria-current]{background:#fff;color:#000}
+#idx a span{font-family:'Stretch Pro';font-size:12px;flex:none}
+#rot p{max-width:280px;font-size:18px;line-height:1.4;margin:0}
+#rot .ph{width:44px;height:72px;border:3px solid #fff;animation:r 2.4s ease-in-out infinite}
+@keyframes r{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.s,.s.on{transition:none}#rot .ph{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="graf" viewBox="1288.1 815.33 220.98 220.98"><path d="M1398.59,979.92c-31.14,0-56.39,25.25-56.39,56.39h112.78c0-31.14-25.25-56.39-56.39-56.39Z"/><path d="M1398.59,871.72c31.14,0,56.39-25.25,56.39-56.39h-112.78c0,31.14,25.25,56.39,56.39,56.39Z"/><path d="M1481.46,842.95l-82.87,82.87,82.87,82.87h0s27.62,0,27.62,0v-26.48c-31.14,0-56.39-25.25-56.39-56.39s25.25-56.39,56.39-56.39v-26.48h0v-27.62h-27.62v27.62Z"/><path d="M1288.1,869.43c31.14,0,56.39,25.25,56.39,56.39s-25.25,56.39-56.39,56.39v54.1h27.62v-27.62l82.87-82.87-82.87-82.87h-27.62v26.48Z"/></symbol>
+    <symbol id="logo" viewBox="713.65 65.32 38.66 74.37"><path d="M752.31,132.78v.64s-.05.59-.05.59c-.05.58-.15,1.13-.36,1.68-.09.25-.16.52-.19.78-.03.29-.2.4-.39.61l-.33.35c-.49.53-.9,1.05-1.73,1.09-.43.02-.82.13-1.21.28-.56-.01-1.09.03-1.65.09l-1.21.13-.51.05c-.67-.14-1.3-.2-1.98-.2-.27,0-.59-.11-.78-.28-.17-.15-.2-.44-.22-.65l-.05-.51-.04-.98c-.01-.26-.18-.52-.1-.79.06-.09.24-.21.35-.24.7-.23,1.4-.21,2.13-.14l.61-.08,2.01-.02c.19,0,.48-.05.63-.15l.83-.56c.21-.14.39-.25.39-.55,0-.19-.09-.45-.14-.64-.11-.43-.39-.6-.77-.74-.4-.15-.8-.43-1.25-.48l-.47-.04h-.63c-.31,0-.62.07-.91-.04l-.71-.26c-.17-.06-.38-.13-.52-.26l-.76-.72c-.33-.31-.62-.62-.84-1.02-.15-.27-.1-.6-.16-.91l-.15-.67c-.05-.23,0-.48,0-.7v-.76c0-.36.07-.74.26-1.05s.32-.63.47-.98c.12-.27.36-.58.59-.77l.94-.74c.47-.37,1.03-.56,1.65-.53l.55-.03.6-.05.55-.04.74-.05h.88c.28.05.56.05.84,0,.41.06.82.05,1.23,0s.84.13.86.58l.03.62.05.7c.02.21.03.39-.01.6-.07.32-.18.69-.5.84-.27.13-.58-.03-.85-.04l-1.1-.02-.68-.11-1.48.31c-.34.07-.59.24-.84.46-.29.25-.62.54-.59.98s.38.83.78,1.01.86.2,1.31.27c.42-.06.84-.06,1.27.02.37-.13.72-.04,1.05.15.46.18.95.34,1.36.63.31.22.41.6.55.92l.38.92c.07.18.19.43.2.61l.05.92Z"/><path d="M723.98,132.18c-.03-.43-.14-1-.4-1.01-.08,0-.23.07-.28.13-.37.44-.27.95-.51,1.2-.29.31-.44.67-.44,1.08l-.37.9c-.15.28-.34.71-.7.76-.44.07-.95.05-1.38,0s-.67-.32-.84-.64l-.26-.49c-.19-.35-.31-.73-.4-1.12-.06-.27-.22-.41-.42-.55l-.42-.31c-.08.16-.18.31-.18.45v3.56s-.02.56-.02.56v.94s-.05,1.45-.05,1.45c0,.27-.37.43-.58.46l-.37.05h-1.38s-.61-.08-.61-.08c-.65-.31-.38-.95-.52-1.8l-.2-1.23v-1.85s.01-1.08.01-1.08c0-.23-.03-.43,0-.66l.05-.41.05-.65.04-2.06.05-1.07.09-.66c.03-.2,0-.39,0-.59v-.99s-.03-.97-.03-.97l.03-.7-.04-.55c-.03-.39-.05-.68.17-1.02.12-.19.28-.37.54-.38l.96-.02.74-.14h.52c.24-.02.45.1.67.2.69.33.26.73.79,1.21l.42.37c.04.47.28.79.46,1.2l.29.63.34.78c.13.31.25.61.32.93.06.28.32.4.56.39.57,0,.52-.58.91-1.25l.39-.67c.31-.52.56-1.03,1.02-1.44l.12-.44c.1-.38.37-.66.61-.96.12-.15.22-.39.38-.49.33-.21.72-.24,1.1-.25l1.09-.03c.23,0,.52-.08.74,0,.43.42.58.97.62,1.56s-.52,1.56-.38,2.65l.11.93-.1.54c-.04.19,0,.35,0,.54l.04,1.49.04,2.13v1.2s-.04,1.3-.04,1.3l-.05,1.66-.03,1.96c0,.15-.11.38-.22.46-.52.38-1.28-.12-2.32-.03-.44.04-.87-.25-.86-.71v-1.44s.01-2.68.01-2.68v-1.5s.11-.78.11-.78Z"/><path d="M731.55,80.72c-.31-.47-.53-.96-.81-1.44-.17-.29-.36-.52-.57-.78-.19-.22-.29-.52-.42-.78-.17-.35-.97-.66-1.17-.35-.14.21-.04.52-.03.76.02.51.02,1.01-.01,1.51-.03.39-.04.77,0,1.16.02.27.07.57,0,.85-.15.28-.59.65-.93.63-.41-.03-.72-.09-1.13-.03-.49.07-1.04-.1-1.32-.53l-.04-1.34c-.02-.56-.04-1.12,0-1.68l.03-.61.04-.65c.02-.37,0-.73-.01-1.1-.04-1.06-.04-2.12,0-3.18.03-.71.04-1.39.01-2.11-.02-.45-.06-.88-.02-1.32.02-.15,0-.29,0-.45-.02-.44-.03-.88,0-1.33.03-.6-.05-1.13,0-1.78.06-.7.86-.4,1.41-.55.6-.17,1.17-.26,1.81-.28.31,0,.6-.02.92,0l.74.05.95.03c.38.01.78-.06,1.16.01.87.18,1.89.6,2.52,1.21.23.22.24.57.29.86.11.64.39,1.19.6,1.79.11.32.06.68.08,1.01l.04.74c.02.42-.04.79-.26,1.15-.17.29-.07.56-.43,1.14-.17.28-.41.47-.64.7-.29.29-.53.61-.86.85l-.37.28c-.19.14-.44.23-.62.4s-.04.45.12.57c.41.33.66.73.94,1.15l.73,1.08c.14.21.42.4.5.64.17.52.46.89.81,1.28.28.58.38,1.66-.17,1.85-.59.2-1.21.21-1.83.2-.37.1-.76.06-1.06-.19l-.41-.8c-.13-.25-.42-.4-.58-.64ZM730.47,72.26c.38-.21.72-.55,1-.88s.34-.78.38-1.2c.07-.68.28-.96-.51-1.72-.12-.11-.37-.07-.51-.09-.4-.04-.77-.1-1.15.06-.18.08-.45.24-.46.44l-.05.88-.03,1.48c0,.41-.07.79.01,1.2.02.11.16.28.27.24.36-.14.71-.23,1.04-.42Z"/><path d="M742.84,82.66h-1.69s-.74-.05-.74-.05l-.87-.48-.69-.34c-.15-.08-.4-.13-.51-.27l-.48-.64c-.23-.31-.42-.63-.52-1.01-.14-.51-.32-1.02-.28-1.55.01-.21.07-.41,0-.61-.07-.18-.19-.4-.19-.6v-4.1c-.08-.32-.04-.63-.02-.96l.04-.71.08-.76.08-.68c.04-.33.01-.6.22-.87.41-.54.26-1.05.45-1.25l.77-.81.34-.35.56-.6c.17-.18.33-.33.61-.37l.74-.09,1.44-.23h.69s.56.05.56.05c.24.02.53-.02.76.03.62.13,1.2.27,1.83.34.22.03.45.11.6.29l.51.63c.5.52.84,1.14.96,1.86l.12.66.05.5.04.51.05.56v3.02c0,.52-.15,1-.2,1.51l-.11,1.06-.05.97c-.02.37-.19.72-.3,1.07l-.32.97c-.14.43-.31.82-.59,1.16-.23.27-.4.56-.56.88-.1.2-.28.28-.48.36l-.59.22c-.4.15-.79.24-1.13.5-.13.1-.31.1-.49.11l-.69.03ZM744.06,77.85c.13-.19.15-.53.15-.72v-.53s.06-.69.06-.69l.27-1.43c.11-.55.06-1.07-.04-1.62-.03-.13.04-.33.03-.46v-1.33c0-.38-.13-.72-.21-1.09-.05-.25.02-.64-.17-.84-.27-.25-.59-.43-.9-.63-.42-.27-.95-.26-1.36.04l-.9.67c-.07.16-.12.39-.16.57l-.18.98-.36,1.8-.04.5-.06.89c-.03.52-.16,1.03-.07,1.55.1.6.2,1.18.38,1.76.09.3.31.6.46.88.21.4,1.49.92,2.17.55.36-.19.68-.5.92-.85Z"/><path d="M736.27,139.29c-.4.18-.82.35-1.28.37l-.52.03h-1.37s-.64-.07-.64-.07c-.5.04-.84-.12-1.26-.33l-.71-.36c-.14-.07-.34-.16-.46-.29-.56-.6-.98-1.3-1.31-2.06-.07-.16,0-.41,0-.56l-.19-1.78-.05-.59-.03-.97c0-.28-.05-.53.01-.8l.03-3.31.15-.88.31-1.71c.05-.26.1-.55.27-.74.13-.14.26-.28.32-.46.21-.65.67-.61.98-1.05s.6-.27,1.01-.66c.19-.18.47-.2.72-.25l1.21-.26c.36-.08.71-.1,1.07-.08l.85.04.61.17c.22.06.43.03.66,0,.38-.03.75.15,1.08.32.21.11.46.19.62.35l.58.58c.24.24.37.53.44.85.06.28.16.52.28.79.14.31.17.66.2,1l.05.49.04.55.04.77v2.41s-.12.89-.12.89l-.07.59-.16.8-.04.51c.01.84-.11,1.6-.39,2.4l-.16.67c-.25.49-.48.97-.82,1.4l-.53.53c-.14.14-.4.21-.58.29l-.86.4ZM735.39,135.24c.27-.33.42-.65.45-1.06l.04-.64c.03-.33.09-.64.21-.96.07-.19.09-.38.11-.59l.04-.47.05-.51c.04-.42.04-.82,0-1.25l-.05-.47c-.09-.92.29-1.51-.36-2.61-.15-.25-.18-.62-.44-.81-.34-.24-.78-.38-1.2-.41-.76-.05-1.35.56-1.58,1.27-.29.41-.35.86-.43,1.34s-.09.89-.13,1.36l-.04.5-.14,1.02-.06.63c-.04.41-.13.75.07,1.14.3.58-.05,1.06.36,1.99.07.15.12.42.25.53.69.57,1.97,1.08,2.46.47l.39-.48Z"/><path d="M733.04,116.34l.6-.04,1.02-.05c.27-.01.55-.06.81-.01l1.02.19c.18.03.32.21.4.37.19.35.12.74.09,1.13l-.05.69-.04.43c-.02.22-.01.56-.19.73-.27.26-.69.25-1.03.19l-.32-.05-2.7.02-1.16.05c-.26.01-.46.04-.72.03l-1.24-.03c-.23,0-.43-.03-.66,0l-.31.03c-.4.04-.71-.11-.85-.48-.11-.31-.2-.63-.23-.96l-.04-.47v-1.75c.01-.07.06-.22.04-.28l-.13-.74.02-1.69v-1.83s-.04-.42-.04-.42c-.04-.32-.05-.64,0-.97l.28-1.67.04-.32.03-1.18v-1.35c0-.33-.04-.64,0-.96.07-.59-.08-.84.03-1.17.09-.27.34-.43.64-.38.78.13,1.29-.11,2.12-.02l.64.07c.48.05.92.1,1.4.05l.37-.04h1.52s.56.04.56.04l.83.09,1.08.17c.27.04.48.31.53.58l.11.64c.09.52.04,1.07-.26,1.5-.18.26-.43.13-.69.13h-3.66s-1.26.07-1.26.07c-.28.01-.46.47-.47.69l-.02.53c-.01.3-.03.58,0,.88l.05.61c.02.21.05.48.23.61.09.05.32.03.42.04.36.05.67.01,1.02,0h1.23c.43,0,1.29.5,1.37.69l.39.93c.2.49.38,1.12.26,1.61-.04.18-.19.34-.39.31l-.64-.08h-2.41s-1.3.05-1.3.05c-.25.25-.35.64-.36.99l-.02,1.01c0,.13-.14.3-.1.44.06.25.36.41.62.4l1.5-.04Z"/><path d="M722.37,76.39c-.42.45-1.25.93-1.86,1-.51.06-1.01.07-1.51.17-.34.07-.66.16-1,.19-.27.03-.48.16-.54.44-.03.12-.09.33-.09.45v2.13s-.07.45-.07.45c-.04.35-.22.59-.53.73-.22.1-.47.26-.71.29-.53.05-1.06,0-1.56-.12-.26-.07-.51-.34-.55-.59-.02-.16-.02-.36,0-.51.04-.28.02-.53,0-.8l-.05-.94-.04-1.54-.08-.59.02-6.06v-3.4c.01-.4-.14-.79-.05-1.19.1-.44.39-.83.75-1.1.19-.14.43-.05.63-.04l1.4.04c.49.01.97.03,1.46,0,.17,0,.34-.05.51,0,.22.07.42.16.65.19.25.03.88-.38,2.03.37.34.22.65.44.95.72.21.2.5.33.7.55.17.19.25.48.36.7.17.34.26.66.37,1.03l.24.52c.01.34.05.61.09.93l.05.5c.04.39.03.79-.01,1.18-.03.29,0,.61-.05.88-.07.32-.15.6-.18.92-.02.2-.1.38-.17.56-.2.52-.37,1.04-.65,1.51-.19.11-.38.24-.53.4ZM720.73,72.85c.02-.29.04-.59,0-.87l-.15-1.12c-.05-.38-.09-.7-.36-1-.23-.26-.57-.4-.91-.51-.58-.19-1.31-.46-1.51.14-.08.26-.22.63-.18.9.1.59.18,1.1.11,1.69-.05.44-.03.91,0,1.37.02.36.34.77.68.87.42-.13.82-.26,1.25-.36.39-.09,1.06-.77,1.09-1.12Z"/><path d="M725.79,95.39v1.26c-.02.23.02.62.27.72.35.15.77.02,1.12-.06l.31-.07c1.09.28,2.11-.13,2.4-.09l1.17.17c.12.02.33.1.39.21.08.15.2.38.2.54v2.21c0,.27-.21.5-.46.51l-.95.04-5.17.04-1.31.05c-.46.02-.9-.02-1.25-.39-.22-.22-.26-.61-.24-.93.02-.42-.04-.77-.11-1.18l-.05-.69v-1.22s0-1.32,0-1.32c0-.64-.03-1.26,0-1.9l.05-1.33.03-1.22.15-.76.04-.95.05-1.2.03-2.61c0-.42.42-.76.81-.79.23-.02.45.04.66.04h2.64s.32.05.32.05c.29-.03.6-.15.87-.13l.52.05c.29.03.57.05.85,0,.52-.08,1.03.03,1.55.06.31.02.58,0,.83.2l.52.41c.14.11.34,1.19.31,1.6-.04.44-.32.77-.73.85-.35.07-.67.01-1.02,0h-3.32s-.3,0-.3,0h-.54c-.25,0-.55.23-.55.5v.78c0,.34.04.64,0,.97l-.06.46c-.04.34.19.62.53.63l1.15.04c.38.01.74.03,1.12,0,.35-.03.74.04,1.04.25.28.19.38.53.54.8.3.48.69,1.18.63,1.67-.05.43-.29.72-.71.75h-.48s-1.59,0-1.59,0l-.65.05-1.17.03c-.25,0-.39.18-.42.42l-.05.45Z"/><path d="M718.41,119.09l.06-.76v-1.87s0-.59,0-.59l.03-2.6v-2.52s-.04-.51-.04-.51c-.03-.28-.02-.52,0-.8l.04-.9c.02-.37-.1-.7-.25-1.04-.08-.17-.22-.32-.42-.32l-3.02-.02c-.27,0-.6-.19-.68-.43l-.27-.85c-.07-.21-.03-.44-.01-.64l.06-.65c.05-.54.54-.88,1.06-.88h1.39s.47-.04.47-.04l.69-.03c.57-.03,1.07-.04,1.63-.15l.87.1c.47.05.92.05,1.39,0l.81-.08.69-.09c.41-.05.75-.08,1.14.03.68.2,1.44-.37,2.09.54.2.28.16.65.2.97.03.23.02.44,0,.66-.03.38-.13.66-.42.9-.27.22-.57.34-.95.3-.47-.05-.92.07-1.39.12l-.64.07-.6.06c-.11.01-.28.08-.31.16-.04.11-.04.25-.03.37l.05.56v3.03c-.07.23-.21.48-.21.73l-.03,4.3v1.64c-.01.22.04.44,0,.66l-.1.51-.05.39c-.04.35-.17.52-.48.62-.53.18-1.05.23-1.62.23-.49,0-.96-.15-1.19-.64-.06-.14.04-.39.06-.56Z"/><path d="M714,98.46c.03-.7.85-.63,1.18-.9l.89-.73c.14-.11.28-.25.36-.42l.59-1.26c.13-.28.32-.61.32-.91l.03-1.39.03-.51.03-.6.05-.83.05-.74.04-.47.06-.6c.04-.38.06-.74-.13-1.08-.16-.28-.43-.43-.75-.41l-.51.03c-.34.02-.63.04-.98.11-.25.05-.63.13-.83-.08-.52-.53-.46-1.65-.45-2.46,0-.19.17-.41.31-.5.34-.24.66-.2,1.04-.16.29.03.62.02.91,0l.65-.04.74-.05.46-.05c.16-.02.35-.04.5.01.4.13.76.12,1.16,0,.6-.17,1.25.14,1.33.79l.03.86c.01.32.02.63,0,.95l-.04.99-.05,1.15-.04.93-.05.51-.04,1.53-.04,1.3c0,.29,0,.58-.03.89l-.11,1.1-.07.75c-.08.83-.57,1.33-.67,1.99-.06.39-.23.59-.52.81-.33.26-.53.68-.76,1.02-.18.26-.44.35-.68.49-.52.3-1.03.39-1.63.39h-.69s-1.09-.03-1.09-.03c-.25,0-.44-.2-.5-.42-.08-.25-.16-.55-.15-.81l.04-1.14Z"/></symbol>
+    <pattern id="padW" width="441.97" height="220.99" patternUnits="userSpaceOnUse" patternTransform="scale(0.68)"><g transform="translate(0,-220.99)" fill="#fff" stroke="#fff" stroke-width="1.2"><path d="M110.49,385.58c-31.14,0-56.39,25.25-56.39,56.39h112.78c0-31.14-25.25-56.39-56.39-56.39Z"/><path d="M110.49,277.38c31.14,0,56.39-25.25,56.39-56.39H54.1c0,31.14,25.25,56.39,56.39,56.39Z"/><path d="M193.36,248.61l-82.87,82.87,82.87,82.87h0s27.62,0,27.62,0v-26.48c-31.14,0-56.39-25.25-56.39-56.39s25.25-56.39,56.39-56.39v-26.48h0v-27.62h-27.62v27.62Z"/><path d="M0,275.09c31.14,0,56.39,25.25,56.39,56.39s-25.25,56.39-56.39,56.39v54.1h27.62v-27.62l82.87-82.87L27.62,248.61H0v26.48Z"/><path d="M385.58,331.48c0,31.14,25.25,56.39,56.39,56.39v-112.78c-31.14,0-56.39,25.25-56.39,56.39Z"/><path d="M277.38,331.48c0-31.14-25.25-56.39-56.39-56.39v112.78c31.14,0,56.39-25.25,56.39-56.39Z"/><path d="M248.61,248.61l82.87,82.87,82.87-82.87h0v-27.62h-26.48c0,31.14-25.25,56.39-56.39,56.39s-56.39-25.25-56.39-56.39h-26.48s-27.62,0-27.62,0v27.62h27.62Z"/><path d="M275.09,441.97c0-31.14,25.25-56.39,56.39-56.39s56.39,25.25,56.39,56.39h54.1v-27.62h-27.62l-82.87-82.87-82.87,82.87v27.62h26.48Z"/></g></pattern>
+    <g id="atile" transform="translate(0,-220.99)"><path d="M110.49,385.58c-31.14,0-56.39,25.25-56.39,56.39h112.78c0-31.14-25.25-56.39-56.39-56.39Z"/><path d="M110.49,277.38c31.14,0,56.39-25.25,56.39-56.39H54.1c0,31.14,25.25,56.39,56.39,56.39Z"/><path d="M193.36,248.61l-82.87,82.87,82.87,82.87h0s27.62,0,27.62,0v-26.48c-31.14,0-56.39-25.25-56.39-56.39s25.25-56.39,56.39-56.39v-26.48h0v-27.62h-27.62v27.62Z"/><path d="M0,275.09c31.14,0,56.39,25.25,56.39,56.39s-25.25,56.39-56.39,56.39v54.1h27.62v-27.62l82.87-82.87L27.62,248.61H0v26.48Z"/><path d="M385.58,331.48c0,31.14,25.25,56.39,56.39,56.39v-112.78c-31.14,0-56.39,25.25-56.39,56.39Z"/><path d="M277.38,331.48c0-31.14-25.25-56.39-56.39-56.39v112.78c31.14,0,56.39-25.25,56.39-56.39Z"/><path d="M248.61,248.61l82.87,82.87,82.87-82.87h0v-27.62h-26.48c0,31.14-25.25,56.39-56.39,56.39s-56.39-25.25-56.39-56.39h-26.48s-27.62,0-27.62,0v27.62h27.62Z"/><path d="M275.09,441.97c0-31.14,25.25-56.39,56.39-56.39s56.39,25.25,56.39,56.39h54.1v-27.62h-27.62l-82.87-82.87-82.87,82.87v27.62h26.48Z"/></g>
+    <pattern id="padC" width="441.97" height="220.99" patternUnits="userSpaceOnUse" patternTransform="translate(-60 -40) scale(1.1)"><g transform="translate(0,-220.99)" fill="#fff" stroke="#fff" stroke-width="1.2"><path d="M110.49,385.58c-31.14,0-56.39,25.25-56.39,56.39h112.78c0-31.14-25.25-56.39-56.39-56.39Z"/><path d="M110.49,277.38c31.14,0,56.39-25.25,56.39-56.39H54.1c0,31.14,25.25,56.39,56.39,56.39Z"/><path d="M193.36,248.61l-82.87,82.87,82.87,82.87h0s27.62,0,27.62,0v-26.48c-31.14,0-56.39-25.25-56.39-56.39s25.25-56.39,56.39-56.39v-26.48h0v-27.62h-27.62v27.62Z"/><path d="M0,275.09c31.14,0,56.39,25.25,56.39,56.39s-25.25,56.39-56.39,56.39v54.1h27.62v-27.62l82.87-82.87L27.62,248.61H0v26.48Z"/><path d="M385.58,331.48c0,31.14,25.25,56.39,56.39,56.39v-112.78c-31.14,0-56.39,25.25-56.39,56.39Z"/><path d="M277.38,331.48c0-31.14-25.25-56.39-56.39-56.39v112.78c31.14,0,56.39-25.25,56.39-56.39Z"/><path d="M248.61,248.61l82.87,82.87,82.87-82.87h0v-27.62h-26.48c0,31.14-25.25,56.39-56.39,56.39s-56.39-25.25-56.39-56.39h-26.48s-27.62,0-27.62,0v27.62h27.62Z"/><path d="M275.09,441.97c0-31.14,25.25-56.39,56.39-56.39s56.39,25.25,56.39,56.39h54.1v-27.62h-27.62l-82.87-82.87-82.87,82.87v27.62h26.48Z"/></g></pattern>
+    <pattern id="padK" width="441.97" height="220.99" patternUnits="userSpaceOnUse" patternTransform="scale(0.68)"><g transform="translate(0,-220.99)" fill="#000" stroke="#000" stroke-width="1.2"><path d="M110.49,385.58c-31.14,0-56.39,25.25-56.39,56.39h112.78c0-31.14-25.25-56.39-56.39-56.39Z"/><path d="M110.49,277.38c31.14,0,56.39-25.25,56.39-56.39H54.1c0,31.14,25.25,56.39,56.39,56.39Z"/><path d="M193.36,248.61l-82.87,82.87,82.87,82.87h0s27.62,0,27.62,0v-26.48c-31.14,0-56.39-25.25-56.39-56.39s25.25-56.39,56.39-56.39v-26.48h0v-27.62h-27.62v27.62Z"/><path d="M0,275.09c31.14,0,56.39,25.25,56.39,56.39s-25.25,56.39-56.39,56.39v54.1h27.62v-27.62l82.87-82.87L27.62,248.61H0v26.48Z"/><path d="M385.58,331.48c0,31.14,25.25,56.39,56.39,56.39v-112.78c-31.14,0-56.39,25.25-56.39,56.39Z"/><path d="M277.38,331.48c0-31.14-25.25-56.39-56.39-56.39v112.78c31.14,0,56.39-25.25,56.39-56.39Z"/><path d="M248.61,248.61l82.87,82.87,82.87-82.87h0v-27.62h-26.48c0,31.14-25.25,56.39-56.39,56.39s-56.39-25.25-56.39-56.39h-26.48s-27.62,0-27.62,0v27.62h27.62Z"/><path d="M275.09,441.97c0-31.14,25.25-56.39,56.39-56.39s56.39,25.25,56.39,56.39h54.1v-27.62h-27.62l-82.87-82.87-82.87,82.87v27.62h26.48Z"/></g></pattern>
+  </defs>
+</svg>
+
+<div id="stage">
+
+<!-- 1 CAPA -->
+<section class="s" data-t="Capa">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;display:block" aria-hidden="true"><rect width="1920" height="1080" fill="url(#padC)"/></svg>
+  <div class="anL" style="--d:150ms;position:absolute;left:0;top:96px;background:#000;padding:44px 64px 48px 110px">
+    <p class="st" style="font-size:96px;line-height:1">Manual de<br>projecionismo<br>urbano</p></div>
+  <div class="anL" style="--d:350ms;position:absolute;left:0;top:478px;background:#fff;color:#000;padding:22px 40px 24px 110px">
+    <p style="margin:0;font-size:34px;font-weight:700;line-height:1.25">Dicas e truques pra levar luz<br>à parede da cidade.</p></div>
+  <div id="luz" class="anP" style="--d:800ms;position:absolute;left:1215px;top:627px;width:123px;height:123px;border-radius:50%;background:#000;display:grid;place-content:center;text-align:center">
+    <p class="st" style="font-size:12.5px;line-height:1.35;letter-spacing:.14em;margin-left:.14em">Luz<br>na<br>parede</p></div>
+  <div class="anR" style="--d:550ms;position:absolute;right:0;bottom:96px;background:#000;padding:34px 110px 36px 48px;display:flex;gap:36px;align-items:center">
+    <svg width="44" height="85" role="img" aria-label="Projetemos"><use href="#logo" fill="#fff"/></svg>
+    <div style="font-size:22px;line-height:1.45"><b>Projetemos</b> • Rede nacional de projeção urbana<br>2ª edição</div></div>
+</section>
+
+<!-- 1a ANIMAÇÃO -->
+<section class="s anim" data-t="A padronagem" data-fixed="k">
+  <svg id="av" viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;display:block" role="img" aria-label="Animação da padronagem: o módulo se forma, gira, se repete e é ampliado por um círculo de luz">
+    <defs><clipPath id="acl"><circle id="acirc" cx="960" cy="540" r="0"/></clipPath></defs>
+    <g fill="#fff" stroke="#fff"><rect width="1920" height="1080" fill="#000" stroke="none"/>
+      <g id="aF"><g id="acam"><g id="atiles"></g><g id="ahero"><g id="aL"><g transform="translate(0,-220.99)" id="aLp"></g></g><g id="aR"><g transform="translate(0,-220.99)" id="aRp"></g></g></g></g></g></g>
+    <g clip-path="url(#acl)"><rect width="1920" height="1080" fill="#fff"/><use id="alens" href="#aF" fill="#000" stroke="#000"/></g>
+    <rect id="afade" width="1920" height="1080" fill="#000"/>
+  </svg>
+</section>
+
+<!-- 1b CRÉDITOS -->
+<section class="s" data-t="Créditos" data-h="Manual de projecionismo urbano|Créditos">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:90px;margin-top:40px">
+    <div class="tt" style="display:flex;flex-direction:column;gap:40px"><h2 class="st" style="font-size:72px">Quem<br>fez</h2>
+      <svg class="gf" width="200" height="200" aria-hidden="true"><use href="#graf"/></svg></div>
+    <div style="display:grid;gap:56px;align-content:start">
+      <div><p style="margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Criação e texto</p>
+        <p class="st" style="font-size:44px;line-height:1.1">Felipe Spencer<br>Nóbrega Cabral</p><p style="margin:12px 0 0;font-size:26px;font-weight:700">Projetemos.org</p></div>
+      <div><p style="margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Design gráfico e diagramação</p>
+        <p class="st" style="font-size:44px;line-height:1.1">Caramurú<br>Baumgartner</p><p style="margin:12px 0 0;font-size:26px;font-weight:700">www.caramuru.art.br</p></div>
+      <div><p style="margin:0 0 10px;font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Edição</p>
+        <p style="margin:0;font-size:28px;line-height:1.4">2ª edição<br><b>Projetemos</b>, rede nacional de projeção urbana</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 INTRODUÇÃO -->
+<section class="s" data-t="A cidade é a tela" data-h="Antes de ligar o projetor|Introdução">
+  <div class="g2">
+    <div class="tt"><h2 class="st">A cidade é a tela</h2>
+      <p class="lead">Uma parede apagada à noite é um espaço vazio. Com um projetor, uma tomada e uma frase bem escrita, ela vira mensagem que milhares de pessoas leem no caminho de casa.</p></div>
+    <div>
+      <div class="it"><h4>A ideia</h4><div><p>Este manual junta o que a rede <b>Projetemos</b> aprendeu em anos de projeção na rua: o que dá certo, o que dá errado e os truques que salvam a noite. Ele serve pra quem nunca ligou um projetor e pra quem já projeta há tempo e quer afinar o trabalho.</p></div></div>
+      <div class="it"><h4>Quatro partes</h4><div class="cols" style="grid-template-columns:1fr 1fr;gap:18px 40px;font-size:24px;line-height:1.36">
+        <p style="margin:0"><b class="st" style="font-size:20px">01</b><br><b>Equipamento.</b> Projetor, brilho, lente, energia e o que levar na mochila.</p>
+        <p style="margin:0"><b class="st" style="font-size:20px">02</b><br><b>Na rua.</b> Como escolher a parede, o ponto, o horário e como montar.</p>
+        <p style="margin:0"><b class="st" style="font-size:20px">03</b><br><b>Conteúdo.</b> Como fazer arte que funciona numa parede, de longe, à noite.</p>
+        <p style="margin:0"><b class="st" style="font-size:20px">04</b><br><b>O app.</b> O <b>projecionista.app</b>, a ferramenta da rede pra encaixar a imagem na parede, direto do navegador.</p>
+      </div></div>
+      <div class="it"><h4>Como ler</h4><div><p>Cada dica vem marcada com o nível: <span class="lv" style="margin:0 6px">Básico</span> o que todo mundo precisa saber antes da primeira saída; <span class="lv a" style="margin:0 6px">Avançado</span> pra quem já projeta e quer ir além.</p><p class="note">No fim tem um checklist pra marcar, as contas de bolso e uma calculadora.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 HISTÓRIA -->
+<section class="s" data-t="Da lanterna mágica à empena" data-h="Antes da parede|Breve história">
+  <div style="display:grid;grid-template-columns:1fr 560px;gap:90px">
+    <div><h2 class="st">Da lanterna mágica à empena</h2>
+      <p class="lead" style="margin-top:30px;max-width:900px">Quatro séculos depois, a ideia é a mesma: luz, lente e uma superfície. O que mudou é que agora a tela é a cidade.</p></div>
+    <div style="display:flex;gap:30px;align-items:flex-start">
+      <svg class="gf" width="130" height="130" aria-hidden="true"><use href="#graf"/></svg>
+      <p class="note" style="margin:0;font-size:21px">A lanterna mágica: uma chama, um espelho e uma lente. O avô de todo projetor. Referência: vídeo “A história do projetor”, Canal XP (2025).</p>
+    </div>
+  </div>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:34px 40px;margin-top:60px;font-size:23px;line-height:1.38">
+    <div><b class="st" style="font-size:24px">Século XVII</b><p style="margin:10px 0 0">A lanterna mágica joga na parede desenhos pintados em vidro. É atribuída ao holandês Christiaan Huygens, por volta de 1659.</p></div>
+    <div><b class="st" style="font-size:24px">Século XIX</b><p style="margin:10px 0 0">Espetáculos de lanterna lotam teatros e feiras. A vela dá lugar ao gás e à luz de cal, bem mais fortes.</p></div>
+    <div><b class="st" style="font-size:24px">1895</b><p style="margin:10px 0 0">Os irmãos Lumière fazem em Paris a primeira sessão pública paga do cinematógrafo. A imagem começa a se mexer.</p></div>
+    <div><b class="st" style="font-size:24px">1920 a 1960</b><p style="margin:10px 0 0">Projetores de 16 e 8 mm levam o filme pra escolas, clubes e salas de casa.</p></div>
+    <div><b class="st" style="font-size:24px">Anos 1960</b><p style="margin:10px 0 0">Projetor de slides e retroprojetor viram rotina em aula e escritório.</p></div>
+    <div><b class="st" style="font-size:24px">Anos 1990</b><p style="margin:10px 0 0">Projetores digitais (LCD e DLP) passam a ligar direto no computador.</p></div>
+    <div><b class="st" style="font-size:24px">Hoje</b><p style="margin:10px 0 0">Laser e LED: muito brilho, liga e desliga na hora e cabe na mochila. A parede da cidade virou tela.</p></div>
+    <div><b class="st" style="font-size:24px">Pra ver de perto</b><p style="margin:10px 0 0">Lanternas mágicas expostas no MIS São Paulo, no MIS Campinas e no MIS Ceará.</p></div>
+  </div>
+</section>
+
+<!-- 4 PARTE 01 -->
+<section class="s op" data-t="Parte 01 · Equipamento">
+  <div class="pad"><svg aria-hidden="true"><g class="drift"><rect width="2300" height="100%"/></g></svg></div>
+  <div class="big"><div class="num">01</div><h2 class="st">Equipamento</h2>
+    <p>Não precisa do projetor mais caro do mundo. Precisa entender o que cada número da caixa quer dizer e montar um kit que não te deixe na mão.</p></div>
+  <div class="poem">Luz<br>luz luz<br>luz luz luz<br>luz luz luz luz<br>lúmens</div>
+  <div class="hist"><b>Da história</b>A lanterna mágica já tinha as três peças de hoje: fonte de luz, espelho que junta a luz e lente que forma a imagem.</div>
+</section>
+
+<!-- 5 O PROJETOR -->
+<section class="s" data-t="O projetor" data-h="01 – Equipamento|Brilho e lente" style="font-size:24px;line-height:1.38">
+  <div class="g2" style="grid-template-columns:560px 1fr">
+    <div class="tt" style="gap:28px"><h2 class="st">O projetor</h2>
+      <div><h4 style="margin:0 0 10px;font-size:25px">Lâmpada ou laser <span class="lv">Básico</span></h4>
+      <div class="cols" style="grid-template-columns:1fr;gap:16px">
+        <div class="card" style="font-size:22px"><h5>Lâmpada</h5>Mais barato, mas perde brilho com o uso, demora pra esquentar e precisa esfriar antes de ser desligado da tomada e carregado. Tirar da energia com a lâmpada quente encurta a vida dela.</div>
+        <div class="card inv" style="font-size:22px"><h5>Laser</h5>Mais caro, liga e desliga na hora, mantém o brilho por muito mais tempo e aguenta melhor o vai e vem da rua.</div>
+      </div></div>
+    </div>
+    <div>
+      <div class="it"><h4>Lúmens ANSI são o que importa<br><span class="lv">Básico</span></h4><div><p>O brilho é a especificação mais importante pra projeção na rua. Mas atenção: só confie em lúmens ANSI (ou ISO). Projetor barato de marketplace anuncia “10.000 lúmens” e entrega uma fração disso. Se a ficha técnica não diz ANSI, desconfie.</p>
+        <table><tr><th>Brilho (ANSI)</th><th>Na rua, dá pra</th></tr>
+          <tr><td>Até 3.000</td><td>Imagens pequenas, rua bem escura, texto curto e perto do público</td></tr>
+          <tr><td>4.000 a 7.000</td><td>Fachada de prédio baixo, empena pequena, a maioria das ações</td></tr>
+          <tr><td>10.000 +</td><td>Empenas grandes, lugares com luz de poste, imagem de muitos metros</td></tr></table>
+        <p class="note" style="margin-top:8px">Referência aproximada. O resultado real depende da cor da parede e da luz em volta.</p></div></div>
+      <div class="it"><h4>Resolução vem depois<br><span class="lv a">Avançado</span></h4><p>Na rua, brilho ganha de resolução. Um projetor Full HD fraco perde pra um WXGA forte. Resolução alta só faz diferença em imagens com muito detalhe vistas de perto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 A CONTA DO BRILHO -->
+<section class="s" data-t="A conta do brilho" data-h="01 – Equipamento|Brilho e lente" style="font-size:25px;line-height:1.38">
+  <div class="g2">
+    <div class="tt"><h2 class="st">A conta do brilho</h2>
+      <div class="it" style="grid-template-columns:1fr;gap:12px"><h4>Lúmens por metro</h4><p>Os lúmens do projetor se espalham pela imagem. Quanto maior a imagem, mais fraca ela fica. A conta é simples:</p></div>
+      <div class="box"><i>Conta de bolso</i><strong>Lux = lúmens ÷ área (m²)</strong><p>6.000 lúmens, imagem de 4 × 3 m (12 m²): 6.000 ÷ 12 = 500 lux.<br>Mesma máquina, 8 × 6 m (48 m²): 6.000 ÷ 48 = 125 lux. Quatro vezes mais fraca.</p></div>
+      <p class="note" style="margin:0">A conta é teórica: lente, distância e cor da parede ainda comem uma parte. Use pra comparar, não como promessa.</p>
+    </div>
+    <div>
+      <div class="it"><h4>Regra de ouro</h4><div style="display:flex;gap:30px;align-items:center"><span class="st" style="font-size:72px;flex:none">1/4</span><p style="margin:0">Dobrou a largura da imagem, o brilho cai pra um quarto. Se a projeção está lavada, diminua a imagem antes de desistir do ponto.</p></div></div>
+      <div class="it"><h4>O inimigo é a luz em volta<br><span class="lv">Básico</span></h4><p>O que faz a imagem aparecer é a diferença entre a luz do projetor e a luz que já bate na parede. Poste de rua, letreiro, fachada iluminada, farol de carro: tudo isso rouba contraste. Uma parede escura com um projetor médio rende mais que uma parede iluminada com um projetor forte.</p></div>
+      <div class="it"><h4>Truques pra ganhar brilho<br><span class="lv a">Avançado</span></h4><ul class="dots">
+        <li>Use o modo de imagem mais claro (“dinâmico”, “brilhante”). Ele sacrifica cor, mas na rua isso quase nunca importa.</li>
+        <li>Desligue o modo eco na hora da ação e ligue de novo nos testes.</li>
+        <li>Use fundo preto na arte (parte 03). Menos área acesa, mais impacto.</li>
+        <li>Dois projetores empilhados na mesma imagem somam brilho, mas exigem alinhamento fino.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 LENTE E DISTÂNCIA -->
+<section class="s" data-t="Lente e distância" data-h="01 – Equipamento|Brilho e lente" style="font-size:25px;line-height:1.4">
+  <div class="g2">
+    <div class="tt" style="gap:26px"><h2 class="st">Lente e distância</h2>
+      <svg class="gf" width="130" height="130" aria-hidden="true"><use href="#graf"/></svg>
+      <div class="box" style="margin:0"><i>Conta de bolso</i><strong>Distância = throw × largura</strong><p>Throw 1,5 e imagem de 6 m: 1,5 × 6 = 9 m de distância.</p></div>
+      <div class="box" style="margin:0"><i>Ao contrário</i><strong>Largura = distância ÷ throw</strong><p>A 30 m, throw 1,5: 30 ÷ 1,5 = 20 m de largura.</p></div></div>
+    <div>
+      <div class="it"><h4>Throw ratio<br><span class="lv">Básico</span></h4><div><p>Todo projetor tem um número chamado throw ratio (razão de projeção). Ele diz quantos metros de distância você precisa pra cada metro de largura da imagem. É o número que decide de onde você vai projetar.</p>
+        <p>Se o projetor tem zoom, o throw ratio vem como faixa (ex.: 1,39 a 2,09). Use o menor valor pra imagem maior e o maior pra imagem menor e mais brilhante.</p></div></div>
+      <div class="it"><h4>Lens shift ou keystone<br><span class="lv a">Avançado</span></h4><p>Lens shift move a lente fisicamente e desloca a imagem sem deformar. Keystone corrige a distorção no digital e, pra isso, usa só parte dos pixels, então perde nitidez e área útil. Sempre que der, corrija posicionando o projetor e usando lens shift. Keystone é o último recurso.</p></div>
+      <div class="it"><h4>Lentes trocáveis<br><span class="lv a">Avançado</span></h4><p>Projetores de instalação aceitam lentes intercambiáveis. Uma teleobjetiva deixa projetar de muito longe (do outro lado de uma avenida, por exemplo). Uma grande-angular resolve lugares apertados. Se for alugar, pergunte qual lente vem junto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ENERGIA -->
+<section class="s" data-t="Energia" data-h="01 – Equipamento|Energia">
+  <div class="g2">
+    <div class="tt"><h2 class="st">Energia</h2>
+      <p class="lead">Sem energia não tem projeção. Descubra quanto o seu projetor consome em watts (está na etiqueta ou no manual) e escolha a fonte.</p>
+      <div class="box"><i>Conta de bolso</i><strong>Horas ≈ (Wh × 0,8) ÷ watts</strong><p>Bateria de 1.000 Wh, projetor de 350 W: (1.000 × 0,8) ÷ 350 ≈ 2h15 de projeção. O 0,8 é a margem de perda do inversor.</p></div>
+    </div>
+    <div>
+      <div class="it"><h4>Tomada emprestada<br><span class="lv">Básico</span></h4><p>A opção mais simples e silenciosa. Bar, padaria, portaria de prédio, apoiador que mora de frente pra parede. Leve extensão boa (fio de 2,5 mm² pra distâncias longas) e combine antes.</p></div>
+      <div class="it"><h4>Estação de energia (bateria)<br><span class="lv">Básico</span></h4><p>Silenciosa e discreta, ótima pra ações rápidas. Precisa ter saída de tomada com potência maior que o consumo do projetor.</p></div>
+      <div class="it"><h4>Gerador<br><span class="lv a">Avançado</span></h4><p>Pra noites longas e lugares sem tomada. Prefira gerador inverter: mais silencioso e com energia mais estável, o que protege o projetor. Deixe longe do público e do projetor, nunca em lugar fechado (fumaça de motor mata), e leve combustível extra num galão próprio.</p></div>
+      <div class="it"><h4>Truque</h4><p>Some tudo que vai ligar (projetor, notebook, luz de apoio) e escolha uma fonte com pelo menos 30% de folga. Nobreak de computador não serve pra rodar projetor por horas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 A MOCHILA -->
+<section class="s" data-t="A mochila" data-h="01 – Equipamento|Kit">
+  <div class="g2" style="grid-template-columns:480px 1fr">
+    <div class="tt"><h2 class="st">A mochila</h2>
+      <p class="lead">O que falta na rua não se compra às dez da noite. Monte um kit fixo e só use pra projeção.</p>
+      <div class="card inv"><h5>Plano B</h5><span>Tenha o arquivo em dois lugares: no computador e num pendrive que roda direto no projetor. Se o notebook travar, a ação segue.</span></div></div>
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:26px 36px;align-content:start">
+      <div class="card"><h5>Imagem · 6 itens</h5><ul class="dots"><li>Projetor e controle (com pilha)</li><li>Cabo HDMI e um reserva</li><li>Adaptadores (USB-C, mini HDMI)</li><li>Notebook ou mini PC carregado</li><li>Pendrive com todos os arquivos</li><li>Pano de microfibra pra lente</li></ul></div>
+      <div class="card"><h5>Montagem · 6 itens</h5><ul class="dots"><li>Tripé firme ou suporte</li><li>Calços de madeira (pra nivelar)</li><li>Fita silver tape</li><li>Abraçadeiras</li><li>Trena laser</li><li>Lanterna de cabeça</li></ul></div>
+      <div class="card"><h5>Energia · 4 itens</h5><ul class="dots"><li>Extensão longa</li><li>Filtro de linha / régua</li><li>Adaptador de tomada</li><li>Powerbank pro celular</li></ul></div>
+      <div class="card"><h5>Rua · 4 itens</h5><ul class="dots"><li>Peso ou saco de areia pro tripé</li><li>Capa de chuva ou lona</li><li>Cabo de aço e cadeado</li><li>Água e casaco</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PARTE 02 -->
+<section class="s op" data-t="Parte 02 · Na rua">
+  <div class="pad"><svg aria-hidden="true"><g class="drift"><rect width="2300" height="100%"/></g></svg></div>
+  <div class="big"><div class="num">02</div><h2 class="st">Na rua</h2>
+    <p>A melhor arte do mundo some numa parede errada. Escolher o ponto é metade do trabalho, e ele se escolhe antes, de dia e de noite.</p></div>
+  <div class="poem">Rua rua rua<br>rua muro rua<br>rua rua rua<br><br>parede</div>
+  <div class="hist"><b>Da história</b>Nos séculos XVIII e XIX, lanternistas viajavam de cidade em cidade com a lanterna mágica nas costas, projetando em praças e tavernas.</div>
+</section>
+
+<!-- 11 A PAREDE CERTA -->
+<section class="s" data-t="A parede certa" data-h="02 – Na rua|O ponto">
+  <div class="g2">
+    <div class="tt"><h2 class="st">A parede certa</h2>
+      <div class="it" style="grid-template-columns:1fr;gap:12px"><h4>Respeite quem mora ali <span class="lv">Básico</span></h4><p>Nunca jogue luz dentro de janelas de casa. Se a parede tem janelas, mascare essas áreas na arte (veja a parte 03) ou escolha outra parede. Converse com porteiro, síndico e comerciantes da região. Aliado local vira tomada, ponto de projeção e proteção.</p></div></div>
+    <div>
+      <div class="it"><h4>O que procurar<br><span class="lv">Básico</span></h4><ul class="dots">
+        <li><b>Cor clara.</b> Branca ou cinza-clara. Parede colorida tinge a imagem, parede escura engole a luz.</li>
+        <li><b>Superfície lisa e fosca.</b> Textura grossa, pastilha e vidro espalham ou refletem a luz.</li>
+        <li><b>Sem janelas no meio.</b> Empena cega (a parede lateral sem janelas dos prédios) é o sonho de todo projecionista.</li>
+        <li><b>Sem luz batendo.</b> Olhe pra parede à noite: tem poste, refletor, letreiro?</li>
+        <li><b>Visível pra quem passa.</b> Pense de onde as pessoas vão ver: calçada, ponto de ônibus, trânsito parado no farol.</li></ul></div>
+      <div class="it"><h4>De onde projetar<br><span class="lv">Básico</span></h4><div><p>O ideal é ficar de frente pra parede. Quanto mais de lado, mais a imagem se deforma e perde brilho de um lado.</p><p>Projetar do alto (janela ou laje de um prédio em frente) é o melhor dos mundos: ninguém passa na frente da luz, o equipamento fica protegido e a imagem sai limpa.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 VISITA TÉCNICA -->
+<section class="s" data-t="Visita técnica" data-h="02 – Na rua|O ponto">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:90px;height:100%">
+    <figure style="display:flex;flex-direction:column;height:800px"><img src="img/visita.webp" alt="Empena cega com projeção de texto vista do alto de um prédio, à noite" style="flex:1;min-height:0"><figcaption>Empena cega na Consolação, São Paulo, projetada do alto de um prédio em frente. Imagem vertical, grande e longe da luz dos postes. Foto: <b style="font-family:HN;margin:0">Projetemos</b>.</figcaption></figure>
+    <div style="display:flex;flex-direction:column;gap:50px">
+      <h2 class="st">Visita técnica</h2>
+      <div class="it"><h4>Vá antes<br><span class="lv">Básico</span></h4><ol class="num">
+        <li>Visite o ponto de noite, no mesmo horário da ação. De dia você não vê a luz dos postes.</li>
+        <li>Meça a distância até a parede com trena laser e calcule o tamanho da imagem (veja Lente e distância).</li>
+        <li>Tire uma foto de frente pra parede. Ela vira a base pra montar a arte no tamanho certo.</li>
+        <li>Ache a tomada, o lugar pro tripé e uma rota de saída.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 HORA, TEMPO E CLIMA -->
+<section class="s" data-t="Hora, tempo e clima" data-h="02 – Na rua|Quando">
+  <div class="g2">
+    <div class="tt"><h2 class="st">Hora, tempo e clima</h2>
+      <div class="card inv"><h5>Equipe mínima</h5><span>Nunca saia sozinho. Com duas pessoas, uma cuida do equipamento o tempo todo e a outra fotografa, conversa com quem chega e resolve imprevistos. Equipamento sem ninguém do lado some.</span></div></div>
+    <div>
+      <div class="it"><h4>Espere escurecer de verdade<br><span class="lv">Básico</span></h4><div><p>Logo depois do pôr do sol, o céu ainda está claro e a imagem sai fraca. Conte uns 30 a 40 minutos depois do pôr do sol pra começar pra valer. Use esse tempo pra montar, focar e testar.</p><p>Pense no público: horário de saída do trabalho tem muita gente passando, madrugada tem pouca. Uma projeção das 19h às 21h num corredor de ônibus alcança mais gente que a noite inteira numa rua vazia.</p></div></div>
+      <div class="it"><h4>Chuva, vento e sereno<br><span class="lv">Básico</span></h4><div class="cols" style="grid-template-columns:repeat(3,1fr);gap:22px">
+        <div class="card"><h5>Chuva</h5>Garoa já é risco pra eletrônico. Tenha lona, mas lembre-se de que o projetor precisa respirar: nunca tampe a saída de ar.</div>
+        <div class="card"><h5>Vento</h5>Tripé leve cai. Coloque peso embaixo e prenda os cabos com fita pra ninguém tropeçar.</div>
+        <div class="card"><h5>Sereno</h5>Quando a noite esfria, a lente embaça. Leve pano limpo e confira de tempos em tempos.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 MONTAGEM -->
+<section class="s" data-t="Montagem e registro" data-h="02 – Na rua|Na hora">
+  <div class="g2">
+    <div class="tt"><h2 class="st">Montagem e registro</h2>
+      <figure><svg viewBox="0 0 320 180" width="560" height="315" aria-label="Grade de teste" role="img" style="display:block;border:3px solid currentColor">
+        <g stroke="currentColor" stroke-width="1.2" fill="none">
+          <path d="M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180M0 30H320M0 60H320M0 90H320M0 120H320M0 150H320"/>
+          <path d="M0 0L320 180M320 0L0 180" stroke-width="1.6"/><circle cx="160" cy="90" r="60" stroke-width="2.2"/></g>
+        <rect x="128" y="80" width="64" height="20" fill="currentColor"/>
+      </svg><figcaption>Grade de teste</figcaption></figure></div>
+    <div>
+      <div class="it"><h4>Na hora de montar<br><span class="lv">Básico</span></h4><ol class="num">
+        <li>Chegue pelo menos 40 minutos antes.</li>
+        <li>Nivele o projetor primeiro com os calços, depois ajuste o enquadramento.</li>
+        <li>Projete uma grade de teste ou um quadro branco com texto. Ajuste o foco no centro e confira as bordas.</li>
+        <li>Rode a sequência inteira uma vez antes de começar pra valer.</li></ol></div>
+      <div class="it"><h4>Mascaramento na hora<br><span class="lv a">Avançado</span></h4><p>Softwares de mapeamento de vídeo (como Resolume Arena, MadMapper e HeavyM) deixam recortar janelas, placas e quinas ao vivo, e encaixar a imagem no formato exato da parede. Vale aprender pelo menos a fazer máscaras.</p></div>
+      <div class="it"><h4>Na desmontagem<br><span class="lv">Básico</span></h4><p>Projetor de lâmpada: desligue pelo controle e espere o ventilador parar antes de tirar da tomada. Recolha todo cabo e fita. Deixe o lugar como encontrou.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 A FOTO É A AÇÃO -->
+<section class="s" data-t="A foto é a ação" data-h="02 – Na rua|Registro">
+  <div style="display:grid;grid-template-columns:1fr 660px;gap:80px;height:100%">
+    <div>
+      <h2 class="st" style="margin-bottom:34px">A foto é a ação</h2>
+      <div class="it"><h4>Na hora de fotografar<br><span class="lv">Básico</span></h4><div><p><b>A projeção dura uma noite. A foto circula por semanas.</b> Muitas vezes, o que fica é a imagem que vai pras redes, não quem viu ao vivo.</p><ul class="dots" style="font-size:24px">
+        <li>Mostre o contexto: rua, prédios, carros, gente passando. É isso que prova que aconteceu na cidade.</li>
+        <li>Use o modo manual ou baixe a exposição no celular. Senão, a projeção estoura e vira mancha branca.</li>
+        <li>Celular apoiado ou tripé. Faça também um vídeo curto, de preferência com carro ou gente passando.</li>
+        <li>Fotografe cada tela, de mais de um ângulo. De cima, a foto mostra o tamanho da coisa.</li></ul></div></div>
+      <div class="it"><h4>Truque</h4><p>Só não invente o que não estava lá. A força da foto é ser real. E poste logo, com o local e #projetemos.</p></div>
+    </div>
+    <div>
+      <div class="it" style="grid-template-columns:1fr;gap:10px;font-size:24px"><h4>Projeção fraca? Salve na edição <span class="lv">Básico</span></h4><p>Nem toda noite dá certo: poste aceso, projetor pequeno, parede escura. Não jogue a foto fora. Abra no Photoshop (ou no editor do celular) e mexa em luminosidade, contraste e realces. Uma projeção fraquinha ao vivo pode virar uma foto forte.</p></div>
+      <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px">
+        <figure><img src="img/antes.webp" alt="Projeção fraca numa casa, antes da edição" style="height:400px"><figcaption><b>Antes</b></figcaption></figure>
+        <figure><img src="img/depois.webp" alt="A mesma foto depois de escurecer sombras e puxar contraste" style="height:400px"><figcaption><b>Depois</b></figcaption></figure></div>
+      <p class="note" style="margin:6px 0 0">Sombras escurecidas e contraste puxado. A casa some e a mensagem salta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 PARTE 03 -->
+<section class="s op" data-t="Parte 03 · Conteúdo">
+  <div class="pad"><svg aria-hidden="true"><g class="drift"><rect width="2300" height="100%"/></g></svg></div>
+  <div class="big"><div class="num">03</div><h2 class="st">Conteúdo</h2>
+    <p>Parede não é tela de cinema. É longe, é torta, tem textura e quem vê está andando. A arte precisa ser pensada pra isso.</p></div>
+  <div class="poem">Ler<br>ler<br>l e r<br>l&nbsp;&nbsp;e&nbsp;&nbsp;r<br>de longe</div>
+  <div class="hist"><b>Da história</b>As placas de vidro da lanterna mágica eram pintadas à mão: poucas figuras, contorno forte e fundo escuro. A mesma regra que vale hoje na parede.</div>
+</section>
+
+<!-- 17 PRETO É TRANSPARENTE -->
+<section class="s" data-t="Preto é transparente" data-h="03 – Conteúdo|A regra de ouro">
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:80px;height:100%">
+    <figure><img src="img/preto.webp" alt="Prédio à noite com a frase Motoca não sobe projetada em letras brancas" style="height:600px"><figcaption>Fundo preto, letra branca e grossa, três palavras. Só as letras acendem e o prédio continua prédio. Foto: Projetemos.</figcaption></figure>
+    <div>
+      <h2 class="st" style="margin-bottom:34px">Preto é transparente</h2>
+      <div class="it" style="grid-template-columns:1fr;gap:10px"><h4>O truque mais importante <span class="lv">Básico</span></h4><div><p>Projetor não projeta preto: onde a imagem é preta, ele simplesmente não manda luz. Então fundo preto some e só o que é claro aparece na parede. A letra parece pintada no prédio, sem o retângulo em volta.</p><p>Fundo colorido cheio é uma escolha diferente: mostra o retângulo inteiro, vira uma “tela” na parede. Funciona bem quando a parede é regular e você quer moldura. Só não faça isso sem querer.</p></div></div>
+      <div class="card inv"><h5>Truque</h5><span>Pra esconder janelas, placas ou uma árvore na frente, pinte aquela área de preto na arte. É a máscara mais simples que existe.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 LETRA QUE SE LÊ -->
+<section class="s" data-t="Letra que se lê" data-h="03 – Conteúdo|Tipografia">
+  <div class="g2">
+    <div class="tt"><h2 class="st">Letra que se lê</h2>
+      <div class="box"><i>Conta de bolso</i><strong>Altura da letra ≈ distância ÷ 120</strong><p>Público a 60 m da parede: 60 ÷ 120 = 0,5 m. Cada letra deve ter pelo menos 50 cm de altura.</p></div>
+      <div class="box"><i>Conta de bolso</i><strong>Tempo ≈ 2 s + 1 s por palavra</strong><p>Frase de 6 palavras: fica pelo menos 8 segundos.</p></div></div>
+    <div>
+      <div class="it"><h4>Fonte<br><span class="lv">Básico</span></h4><p>Use fontes grossas e simples: sem serifa, peso bold ou black. Fontes finas, com serifa delicada ou manuscritas somem na textura da parede e no brilho que espalha. Caixa alta ajuda a ler de longe.</p></div>
+      <div class="it"><h4>Tamanho<br><span class="lv">Básico</span></h4><p>É uma regra de sinalização pra leitura confortável (veja a conta ao lado). Quanto mais rápido a pessoa passa (de carro, de ônibus), maior a letra precisa ser.</p></div>
+      <div class="it"><h4>Pouco texto<br><span class="lv">Básico</span></h4><p>Até 7 palavras por tela. Quem passa tem poucos segundos. Uma frase forte por vez e, se precisar dizer mais, divida em várias telas.</p></div>
+      <div class="it"><h4>Cor e contraste<br><span class="lv">Básico</span></h4><p>Branco e amarelo se leem melhor. Azul escuro, roxo e vermelho escuro perdem muito brilho na parede. Se usar cor, use pra destacar uma palavra, não o texto inteiro. E quando o projetor é fraco ou a parede tem luz, fundo branco com letra preta bold é o mais garantido de ficar visível: a parede inteira acende e a letra vira sombra.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 COMPOSIÇÃO -->
+<section class="s" data-t="Composição e arquivo" data-h="03 – Conteúdo|Arte e arquivo">
+  <div class="g2">
+    <div class="tt"><h2 class="st">Composição e arquivo</h2>
+      <div class="it" style="grid-template-columns:1fr;gap:10px"><h4>Exportação <span class="lv">Básico</span></h4><ul class="dots">
+        <li>Exporte na resolução nativa do projetor (ex.: 1920 × 1080).</li>
+        <li>Vídeo em MP4 (H.264): é o formato que quase tudo lê, inclusive o player do próprio projetor.</li>
+        <li>Comece e termine com alguns segundos de preto, e faça a sequência rodar em loop.</li>
+        <li>Teste o arquivo no projetor antes do dia. Cor e brilho na parede são diferentes da tela do computador.</li></ul></div></div>
+    <div>
+      <div class="it"><h4>Deixe margem<br><span class="lv">Básico</span></h4><p>Mantenha pelo menos 10% de borda vazia. Parede tem quina, rufo, marquise. Texto colado na beira vai parar em cima de algum obstáculo.</p></div>
+      <div class="it"><h4>Assinatura<br><span class="lv">Básico</span></h4><p>Coloque o endereço (site, @ ou hashtag) em todas as telas, curto e num tamanho que dá pra ler. Quem fotografa leva a assinatura junto.</p></div>
+      <div class="it"><h4>Movimento com calma<br><span class="lv a">Avançado</span></h4><p>Animação na parede chama atenção, mas prefira movimentos lentos e transições suaves. Evite piscar rápido: luz piscando mais de três vezes por segundo pode provocar crises em pessoas com epilepsia fotossensível, e ainda atrapalha os motoristas.</p></div>
+      <div class="it"><h4>Parede vertical<br><span class="lv a">Avançado</span></h4><p>Empena costuma ser em pé. Monte a arte na vertical e gire o projetor 90°, ou gire a saída no computador. Antes, confira no manual se o seu projetor pode trabalhar de lado. Nem todo modelo aceita, principalmente os de lâmpada.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 PARTE 04 -->
+<section class="s op" data-t="Parte 04 · O app">
+  <div class="pad"><svg aria-hidden="true"><g class="drift"><rect width="2300" height="100%"/></g></svg></div>
+  <div class="big"><div class="num">04</div><h2 class="st">O app</h2>
+    <p>O <b>projecionista.app</b> é a ferramenta da rede pra projetar: roda no navegador, sem instalar nada, e encaixa texto, imagem e vídeo na parede torta.</p></div>
+  <div class="poem">Canto&nbsp;&nbsp;&nbsp;&nbsp;canto<br><br>canto&nbsp;&nbsp;&nbsp;&nbsp;canto<br>encaixa</div>
+  <div class="hist"><b>Da história</b>Nas fantasmagorias do fim do século XVIII, a lanterna corria sobre trilhos atrás da tela pra fazer a imagem crescer e encolher. Ajustar a imagem ao espaço é truque antigo.</div>
+</section>
+
+<!-- 21 PROJECIONISTA.APP -->
+<section class="s" data-t="Projecionista.app" data-h="04 – O app|A ferramenta">
+  <h2 class="st" style="font-size:76px">Projecionista.app</h2>
+  <p class="lead" style="max-width:1300px;margin:18px 0 40px">Um programa de mapeamento de vídeo que abre no navegador. Serve pro computador, pro celular e pro projetor. É grátis e feito pela rede <b>Projetemos</b>.</p>
+  <div style="display:grid;grid-template-columns:860px 1fr;gap:70px">
+    <figure><img src="img/app.webp" alt="O projecionista.app aberto no computador" style="height:432px;object-fit:contain;background:#000"><figcaption>O app aberto no computador: painel de controle à esquerda, palco preto com a janela de texto e os quatro pinos numerados nos cantos.</figcaption></figure>
+    <div>
+      <div class="it" style="grid-template-columns:190px 1fr;font-size:24px"><h4>O que ele faz<br><span class="lv">Básico</span></h4><p>Você cria janelas no palco. Cada janela pode ser texto, imagem, vídeo, carrossel de fotos, desenho feito na hora, shader (animação gerada), câmera ou uma página da web. Depois você arrasta os pinos dos cantos até a imagem encaixar na parede, mesmo que ela seja torta ou vista de lado.</p></div>
+      <div class="it" style="grid-template-columns:190px 1fr;font-size:24px;margin:0"><h4>O painel tem três abas</h4><table style="font-size:22px">
+        <tr><td style="width:120px">Cena</td><td>Lista de janelas, nova janela, duplicar, exportar e importar preset, mostrar malha e travar pontos.</td></tr>
+        <tr><td style="width:120px">Janela</td><td>O que a janela ativa mostra: tipo (texto, imagem, vídeo...) e todos os ajustes dela.</td></tr>
+        <tr><td style="width:120px">Saída</td><td>Liga o projetor: abre a tela de saída, escolhe resolução, fundo e rotação.</td></tr></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 22 DO ZERO À PAREDE -->
+<section class="s" data-t="Do zero à parede" data-h="04 – O app|Passo a passo">
+  <div style="display:grid;grid-template-columns:420px 1fr;gap:80px;height:100%">
+    <div style="display:flex;flex-direction:column;gap:26px">
+      <h2 class="st">Do zero à parede</h2>
+      <div class="cols" style="grid-template-columns:1fr 1fr;gap:18px">
+        <figure><img src="img/saida.webp" alt="Aba Saída do app" style="height:300px;object-fit:cover;object-position:top"><figcaption style="font-size:17px">Aba Saída, onde se abre a tela do projetor.</figcaption></figure>
+        <figure><img src="img/cena.webp" alt="Aba Cena do app" style="height:300px;object-fit:cover;object-position:top"><figcaption style="font-size:17px">Aba Cena, com a lista de janelas e os atalhos.</figcaption></figure></div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:30px 50px;align-content:start;font-size:23px;line-height:1.38">
+      <div><b class="st" style="font-size:44px">1</b><h4 style="margin:6px 0 8px;font-size:25px">Abra o app</h4>No Chrome do computador, entre no endereço do app. Ele já abre com uma janela de texto pronta. Não precisa instalar nada.</div>
+      <div><b class="st" style="font-size:44px">2</b><h4 style="margin:6px 0 8px;font-size:25px">Ligue o projetor</h4>Conecte o projetor como segunda tela (HDMI). Na aba Saída, clique em Abrir saída (projetor). Abre uma janela nova: arraste a janela pro projetor e aperte F pra tela cheia. Não abriu? O Chrome pode ter bloqueado o pop-up: libere no aviso perto da barra de endereço.</div>
+      <div><b class="st" style="font-size:44px">3</b><h4 style="margin:6px 0 8px;font-size:25px">Escolha o conteúdo</h4>Na aba Janela, escolha o tipo e digite seu texto ou carregue a imagem ou o vídeo. Ajuste tamanho, fonte, contorno e sombra. Tudo o que você muda aparece na hora no projetor.</div>
+      <div><b class="st" style="font-size:44px">4</b><h4 style="margin:6px 0 8px;font-size:25px">Encaixe na parede</h4>Volte pra aba Cena e arraste os pinos 1, 2, 3 e 4 até a imagem casar com os cantos da parede. Toque no meio da janela pra arrastá-la inteira. Parede curva ou com quina: ligue Mostrar malha e adicione pontos pra dobrar a imagem por partes.</div>
+      <div><b class="st" style="font-size:44px">5</b><h4 style="margin:6px 0 8px;font-size:25px">Trave e salve</h4>Encaixou? Ligue Travar pontos (ou tecla L) pra ninguém desalinhar sem querer. Em Exportar você salva a cena num arquivo e recarrega na próxima noite com Importar.</div>
+      <div style="align-self:end"><span class="lv">Básico</span><p class="note" style="margin:10px 0 0">Todos os passos são de nível básico.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 TRUQUES NO APP -->
+<section class="s" data-t="Truques no app" data-h="04 – O app|Atalhos e dicas">
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:80px">
+    <div><h2 class="st">Truques no app</h2>
+      <h4 style="font-size:25px;margin:40px 0 14px">Atalhos do teclado</h4>
+      <table style="font-size:23px">
+        <tr><td style="width:150px">H</td><td>Esconde o painel</td></tr>
+        <tr><td>F</td><td>Tela cheia</td></tr>
+        <tr><td>Setas</td><td>Ajuste fino (Shift = 10 px)</td></tr>
+        <tr><td>L</td><td>Trava os pontos</td></tr>
+        <tr><td>1–9</td><td>Troca a janela ativa</td></tr>
+        <tr><td>Ctrl Z</td><td>Desfaz (Ctrl Y refaz)</td></tr></table></div>
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:24px 30px;align-content:start">
+      <div class="card"><h5>Cadeado dos controles</h5>O cadeado no topo do painel trava os controles deslizantes. Durante a projeção, deixe travado: um dedo errado não muda nada. Na hora de ajustar, destrave.</div>
+      <div class="card"><h5>Várias janelas</h5>Cada janela é independente: uma frase numa parede e uma foto na outra, no mesmo projetor. Use Duplicar pra copiar uma janela já encaixada e só trocar o conteúdo.</div>
+      <div class="card"><h5>No celular</h5>O app também roda no navegador do celular. A tela do telefone mostra a mesma proporção da saída, então o que você vê é o que sai no projetor. Pinça com dois dedos dá zoom e giro na janela.</div>
+      <div class="card"><h5>Desenho ao vivo</h5>O tipo Desenho abre uma tela de pintura no celular e o traço aparece na parede enquanto você desenha. Bom pra chamar quem passa e pra assinar a ação.</div>
+      <div class="card"><h5>Câmera e shader</h5>Câmera joga a imagem da câmera na parede, com efeitos como recorte por brilho e rastro. Shader gera animações abstratas pra fundo ou pra chamar atenção entre as frases.</div>
+      <div class="card"><h5>Sem internet na rua</h5>Abra o app com internet antes de sair. Depois de carregado, ele continua funcionando sem sinal. Tenha o preset exportado no computador por garantia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 DEU CERTO -->
+<section class="s" data-t="Deu certo" data-h="Aprendendo com a rede|Bons exemplos">
+  <h2 class="st" style="margin-bottom:36px">Deu certo</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:34px">
+    <figure><img src="img/preto.webp" alt="Motoca não sobe projetado em prédio" style="height:390px"><figcaption><b>A</b><strong>Poucas palavras, letra grossa.</strong> Três palavras em caixa alta, fundo preto. Dá pra ler do outro lado do bairro.</figcaption></figure>
+    <figure><img src="img/b.webp" alt="Sem anistia projetado em parede branca" style="height:390px"><figcaption><b>B</b><strong>Parede branca, luz certa.</strong> A mensagem ocupa a fachada inteira e o poste ficou fora do quadro.</figcaption></figure>
+    <figure><img src="img/c.webp" alt="Não sou coveiro projetado em prédio com rua e muro grafitado" style="height:390px"><figcaption><b>C</b><strong>Foto com contexto.</strong> Rua, muro grafitado, prédios. A foto mostra que aconteceu na cidade, não num computador.</figcaption></figure>
+    <figure><img src="img/d.webp" alt="Boa noite projetado acompanhando a curva de um prédio" style="height:390px"><figcaption><b>D</b><strong>Arte que conversa com a arquitetura.</strong> A letra acompanha a curva do prédio em vez de brigar com ela.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 25 DÁ PRA MELHORAR -->
+<section class="s" data-t="Dá pra melhorar" data-h="Aprendendo com a rede|Pra corrigir">
+  <h2 class="st" style="margin-bottom:36px">Dá pra melhorar</h2>
+  <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:34px">
+    <figure><img src="img/e.webp" alt="Sem anistia com postes no quadro" style="height:390px"><figcaption><b>E</b><strong>Poste no quadro.</strong> Mesma ação do slide anterior, outro ângulo: os postes roubam o olhar e a mensagem fica pequena. Mude de lugar pra fotografar.</figcaption></figure>
+    <figure><img src="img/f.webp" alt="Frase em letra manuscrita fina projetada" style="height:390px"><figcaption><b>F</b><strong>Letra manuscrita fina.</strong> Bonita de perto, some de longe. Compare com a letra grossa ao lado.</figcaption></figure>
+    <figure><img src="img/g.webp" alt="Saudade de painho com texto pequeno embaixo" style="height:390px"><figcaption><b>G</b><strong>Letra grossa.</strong> O título se lê de longe. Já o texto pequeno embaixo só funciona pra quem está perto.</figcaption></figure>
+    <figure><img src="img/h.webp" alt="Projeção com fundo claro numa fachada com janelas" style="height:390px"><figcaption><b>H</b><strong>Fundo claro na fachada.</strong> O retângulo aparece inteiro e a imagem bate nas janelas. Com fundo preto, só a mensagem ficaria na parede.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 26 CHECKLIST -->
+<section class="s" data-t="Checklist da noite" data-h="Pra levar|Marque e leve">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:44px">
+    <h2 class="st">Checklist da noite</h2>
+    <div style="display:flex;align-items:center;gap:26px"><p class="note" style="margin:0">Toque pra marcar. As marcações ficam salvas neste navegador.</p>
+      <button class="btn btn2" id="ckreset" type="button" style="margin:0">Limpar marcações</button></div></div>
+  <div id="cklist" class="cols" style="grid-template-columns:repeat(5,1fr);gap:36px"></div>
+</section>
+
+<!-- 27 CONTAS DE BOLSO -->
+<section class="s" data-t="Contas de bolso" data-h="Cola|Meça antes de projetar">
+  <div style="display:grid;grid-template-columns:1fr 680px;gap:90px">
+    <div><h2 class="st" style="margin-bottom:30px">Contas de bolso</h2>
+      <table style="font-size:24px"><tr><th>Pra saber</th><th>Conta</th></tr>
+        <tr><td>Distância do projetor</td><td>Throw ratio × largura</td></tr>
+        <tr><td>Largura da imagem</td><td>Distância ÷ throw ratio</td></tr>
+        <tr><td>Brilho na parede</td><td>Lúmens ÷ área (m²) = lux</td></tr>
+        <tr><td>Horas de bateria</td><td>(Wh × 0,8) ÷ watts</td></tr>
+        <tr><td>Altura da letra</td><td>Distância do público ÷ 120</td></tr>
+        <tr><td>Tempo de cada tela</td><td>2 s + 1 s por palavra</td></tr>
+        <tr><td>Palavras por tela</td><td>Até 7</td></tr>
+        <tr><td>Margem da arte</td><td>10% de cada lado</td></tr>
+        <tr><td>Começar a projetar</td><td>30 a 40 min após o pôr do sol</td></tr></table></div>
+    <div class="card" style="font-size:24px;align-self:start;margin-top:10px"><h5>Exemplo completo</h5><p style="margin:0 0 12px">Empena a 25 m, projetor de 7.000 lúmens com throw ratio 1,2 a 1,8.</p><ul class="dots">
+      <li>Imagem máxima: 25 ÷ 1,2 ≈ 20,8 m de largura. Grande demais pra esse brilho.</li>
+      <li>Imagem mínima: 25 ÷ 1,8 ≈ 13,9 m de largura.</li>
+      <li>Com 13,9 × 7,8 m (16:9) dá cerca de 108 m² e uns 65 lux. Pouco pra rua com poste: use fundo preto e letra branca, ou chegue mais perto da parede.</li>
+      <li>Público do outro lado da avenida, a 50 m: letra de pelo menos 50 ÷ 120 ≈ 42 cm.</li></ul></div>
+  </div>
+</section>
+
+<!-- 28 CALCULADORA -->
+<section class="s calc" data-t="Faça a conta" data-h="Cola|Calculadora">
+  <div style="display:grid;grid-template-columns:1fr 760px;gap:100px">
+    <div><h2 class="st">Faça a conta</h2>
+      <p class="lead" style="margin:26px 0 40px">As contas de bolso, prontas. Mude os números e veja o tamanho da imagem, o brilho e a letra.</p>
+      <div class="cols" style="grid-template-columns:1fr 1fr;gap:26px 30px">
+        <label>Distância até a parede (m)<input id="cDist" type="number" inputmode="decimal" min="1" step="0.5" value="25"></label>
+        <label>Throw ratio<input id="cThrow" type="number" inputmode="decimal" min="0.2" step="0.05" value="1.8"></label>
+        <label>Lúmens ANSI<input id="cLum" type="number" inputmode="numeric" min="100" step="500" value="7000"></label>
+        <label>Proporção<select id="cProp"><option value="0.5625">16:9 (deitada)</option><option value="1.7778">9:16 (em pé)</option><option value="0.75">4:3</option><option value="0.625">16:10</option></select></label>
+        <label>Público a (m)<input id="cPub" type="number" inputmode="decimal" min="1" step="1" value="50"></label>
+        <label>Palavras na tela<input id="cWords" type="number" inputmode="numeric" min="1" step="1" value="6"></label>
+      </div></div>
+    <div><dl class="res" id="cRes" aria-live="polite"></dl><p class="note" id="cMsg" style="margin-top:22px"></p></div>
+  </div>
+</section>
+
+<!-- 29 CONTRACAPA -->
+<section class="s" data-t="Contracapa">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:56px;text-align:center">
+    <svg class="gf" width="230" height="230" aria-hidden="true"><use href="#graf"/></svg>
+    <svg width="62" height="119" role="img" aria-label="Projetemos"><use href="#logo" fill="#fff"/></svg>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:58px;text-align:center;font-size:26px;font-weight:700">projetemos.org</div>
+</section>
+
+</div>
+
+<div id="bar" aria-label="Navegação">
+  <button class="ib" id="bPrev" type="button" aria-label="Página anterior">←</button>
+  <button class="ib" id="bIdx" type="button" aria-label="Índice">≡</button>
+  <button class="ib" id="bNext" type="button" aria-label="Próxima página">→</button>
+</div>
+
+<div id="intro">
+  <p class="st">Manual de projecionismo urbano</p>
+  <div class="hint"><kbd>F</kbd><span>Para tela cheia</span></div>
+  <div class="hint"><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span>Use as setas para navegar</span></div>
+  <div class="hint"><kbd>I</kbd><span>Índice de páginas</span></div>
+  <div class="hint"><span>Ou clique na direita para avançar e na esquerda para voltar</span></div>
+  <button class="btn" id="go" type="button">Começar</button>
+</div>
+
+<div id="idx" hidden>
+  <div class="top"><p class="st" style="font-size:20px;margin:8px 0">Índice</p><button class="btn" id="idxClose" type="button" style="margin:0">Fechar</button></div>
+  <ol id="idxList"></ol>
+</div>
+
+<div id="rot" hidden><div class="ph" aria-hidden="true"></div><p>Gire o celular para a horizontal para ver o manual em tela cheia.</p><button class="btn" id="rotOk" type="button">Ver assim mesmo</button></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const S = [...document.querySelectorAll('.s')];
+const N = S.length;
+const pad = n => String(n).padStart(2, '0');
+const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// cores alternadas (contracapa sempre preta), cabeçalho e rodapé
+let alt = 0;
+S.forEach((s, i) => {
+  if (s.dataset.fixed) s.classList.add(s.dataset.fixed);
+  else { s.classList.add(i === N - 1 || alt % 2 === 0 ? 'k' : 'w'); alt++; }
+  s.setAttribute('aria-roledescription', 'página');
+  s.setAttribute('aria-label', `${i + 1} de ${N}: ${s.dataset.t}`);
+  if (s.dataset.h) {
+    const [l, r] = s.dataset.h.split('|');
+    s.insertAdjacentHTML('afterbegin', `<div class="hd"><b>${esc(l)}</b><span>${esc(r)}</span></div>`);
+  }
+  if (i > 0 && i < N - 1 && !s.dataset.fixed) s.insertAdjacentHTML('beforeend', `<div class="ft"><b>Manual de projecionismo urbano</b><span>${pad(i + 1)} / ${N}</span></div>`);
+});
+
+// escala do palco
+function fit() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `scale(${k}) translate(-50%,-50%)`;
+}
+addEventListener('resize', fit); fit();
+
+// navegação
+let cur = -1;
+function show(i, push = true) {
+  i = Math.max(0, Math.min(N - 1, i));
+  if (i === cur) return;
+  if (cur >= 0) S[cur].classList.remove('on');
+  S[i].classList.add('on'); cur = i;
+  S.forEach((s, k) => s.toggleAttribute('inert', k !== i));
+  if (push) { try { history.replaceState(null, '', '#' + (i + 1)); } catch (e) { location.hash = String(i + 1); } }
+  document.querySelectorAll('#idxList a').forEach((a, k) => k === i ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+}
+const next = () => show(cur + 1), prev = () => show(cur - 1);
+const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= N ? n - 1 : 0; };
+addEventListener('hashchange', () => show(fromHash(), false));
+
+function fullscreen() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); }
+  } catch (e) {}
+}
+
+const overlayOpen = () => !$('intro').hidden || !$('idx').hidden || !$('rot').hidden;
+const typing = e => /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName);
+addEventListener('keydown', e => {
+  if (!$('intro').hidden) {
+    if (['f','F'].includes(e.key)) { e.preventDefault(); start(true); }
+    else if (['ArrowRight','ArrowDown',' ','Enter'].includes(e.key) && e.target.id !== 'go') { e.preventDefault(); start(false); }
+    return;
+  }
+  if (!$('idx').hidden) { if (e.key === 'Escape' || e.key === 'i' || e.key === 'I') closeIdx(); return; }
+  if (typing(e) && !['Escape'].includes(e.key)) return;
+  if (['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); next(); }
+  else if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(N - 1);
+  else if (e.key === 'f' || e.key === 'F') fullscreen();
+  else if (e.key === 'i' || e.key === 'I') openIdx();
+});
+
+// clique: direita avança, esquerda volta
+stage.addEventListener('click', e => {
+  if (overlayOpen() || e.target.closest('input,select,label,button,a,.ck')) return;
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left) > r.width / 2 ? next() : prev();
+});
+// gesto de arrastar
+let tx = null, ty = 0;
+addEventListener('touchstart', e => { if (e.target.closest('input,select')) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  if (tx === null || overlayOpen()) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+});
+$('bNext').onclick = next; $('bPrev').onclick = prev; $('bIdx').onclick = () => openIdx();
+
+// índice
+$('idxList').innerHTML = S.map((s, i) => `<li><a href="#${i + 1}"><span>${pad(i + 1)}</span>${esc(s.dataset.t)}</a></li>`).join('');
+$('idxList').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); show(parseInt(a.getAttribute('href').slice(1), 10) - 1); closeIdx(); });
+function openIdx() { $('idx').hidden = false; const a = document.querySelector('#idxList a[aria-current]') || document.querySelector('#idxList a'); a && a.focus(); }
+function closeIdx() { $('idx').hidden = true; }
+$('idxClose').onclick = closeIdx;
+
+// abertura
+function start(full) { $('intro').hidden = true; if (full) fullscreen(); }
+$('go').onclick = () => start(true);
+
+// celular em pé
+const portrait = matchMedia('(orientation: portrait) and (pointer: coarse)');
+let rotSeen = false;
+function checkRot() { $('rot').hidden = !(portrait.matches && !rotSeen && $('intro').hidden); }
+portrait.addEventListener ? portrait.addEventListener('change', checkRot) : portrait.addListener(checkRot);
+$('go').addEventListener('click', checkRot);
+$('rotOk').onclick = () => { rotSeen = true; checkRot(); };
+
+// checklist
+const CK = [
+  ['1', 'Dias antes', ['Visita técnica de noite', 'Distância medida e imagem calculada', 'Energia combinada', 'Arte no tamanho e na proporção da parede', 'Arquivo testado no projetor', 'Equipe definida']],
+  ['2', 'Antes de sair', ['Mochila conferida', 'Bateria, notebook e celular carregados', 'Previsão do tempo conferida', 'Arquivo no pendrive']],
+  ['3', 'Na chegada', ['Projetor nivelado e firme', 'Cabos presos com fita', 'Grade de teste e foco', 'Sequência rodada uma vez']],
+  ['4', 'Durante', ['Escuro de verdade?', 'Alguém sempre no equipamento', 'Fotos com contexto e vídeo', 'Lente sem sereno']],
+  ['5', 'No fim', ['Esperou esfriar (lâmpada)', 'Nada esquecido no chão', 'Fotos postadas com #projetemos']],
+];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('mpu-check') || '{}') || {}; } catch (e) { saved = {}; }
+$('cklist').innerHTML = CK.map(([n, t, items]) => `<div><b class="st" style="font-size:52px">${n}</b><h4 style="font-size:24px;margin:8px 0 14px">${esc(t)}</h4>${items.map((it, k) => {
+  const id = `ck${n}_${k}`; return `<label class="ck"><input type="checkbox" id="${id}"${saved[id] ? ' checked' : ''}><span>${esc(it)}</span></label>`; }).join('')}</div>`).join('');
+$('cklist').addEventListener('change', e => { saved[e.target.id] = e.target.checked; try { localStorage.setItem('mpu-check', JSON.stringify(saved)); } catch (err) {} });
+$('ckreset').onclick = () => { saved = {}; document.querySelectorAll('#cklist input').forEach(i => i.checked = false); try { localStorage.removeItem('mpu-check'); } catch (e) {} };
+
+// calculadora
+const f1 = (x, d = 1) => x.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+function calc() {
+  const v = id => parseFloat($(id).value);
+  const d = v('cDist'), th = v('cThrow'), lm = v('cLum'), pr = v('cProp'), pub = v('cPub'), w = v('cWords');
+  const rows = [];
+  let msg = '';
+  if (d > 0 && th > 0) {
+    const W = d / th, H = W * pr, A = W * H;
+    rows.push(['Largura da imagem', `${f1(W)} m`], ['Altura da imagem', `${f1(H)} m`], ['Área', `${f1(A, 0)} m²`]);
+    if (lm > 0) {
+      const lux = lm / A; rows.push(['Brilho na parede', `${f1(lux, 0)} lux`]);
+      msg = lux < 100 ? 'Pouco brilho pra rua com poste: use fundo preto e letra branca, ou chegue mais perto da parede.' : lux < 300 ? 'Dá pra rua escura. Com luz de poste, prefira fundo preto e letra grossa.' : 'Brilho folgado pra esse tamanho de imagem.';
+    }
+  }
+  if (pub > 0) rows.push(['Altura mínima da letra', `${f1(pub / 120 * 100, 0)} cm`]);
+  if (w > 0) rows.push(['Tempo de cada tela', `${f1(2 + w, 0)} s`]);
+  $('cRes').innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  $('cMsg').textContent = (w > 7 ? 'Mais de 7 palavras: divida em mais telas. ' : '') + msg + ' A conta é teórica: lente, distância e cor da parede ainda comem uma parte.';
+}
+document.querySelectorAll('.calc input,.calc select').forEach(el => el.addEventListener('input', calc));
+calc();
+
+// entradas animadas
+const ANSEL = 'h2.st, .lead, .it, .box, .card, figure, table, .poem, .hist, .num, .cols > div, ol.num > li';
+S.forEach(s => {
+  if (s.dataset.t === 'Capa' || s.dataset.fixed) return;
+  const picked = [];
+  s.querySelectorAll(ANSEL).forEach(e => { if (!picked.some(p => p.contains(e)) && !e.closest('.hd,.ft')) picked.push(e); });
+  picked.forEach((e, k) => { e.classList.add('an'); e.style.setProperty('--d', Math.min(k * 70, 900) + 'ms'); });
+});
+
+// animação da padronagem (página 2)
+{
+const NS = 'http://www.w3.org/2000/svg';
+const PIECES = ["M110.49,385.58c-31.14,0-56.39,25.25-56.39,56.39h112.78c0-31.14-25.25-56.39-56.39-56.39Z", "M110.49,277.38c31.14,0,56.39-25.25,56.39-56.39H54.1c0,31.14,25.25,56.39,56.39,56.39Z", "M193.36,248.61l-82.87,82.87,82.87,82.87h0s27.62,0,27.62,0v-26.48c-31.14,0-56.39-25.25-56.39-56.39s25.25-56.39,56.39-56.39v-26.48h0v-27.62h-27.62v27.62Z", "M0,275.09c31.14,0,56.39,25.25,56.39,56.39s-25.25,56.39-56.39,56.39v54.1h27.62v-27.62l82.87-82.87L27.62,248.61H0v26.48Z"];
+const A = id => document.getElementById(id);
+const mk = (tag, at, par) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
+document.querySelectorAll('#atile path').forEach(p => { p.setAttribute('vector-effect', 'non-scaling-stroke'); p.setAttribute('stroke-width', '0.8'); });
+const Lp = PIECES.map(d => mk('path', { d, 'vector-effect': 'non-scaling-stroke', 'stroke-width': '0.8' }, A('aLp')));
+PIECES.forEach(d => mk('path', { d, 'vector-effect': 'non-scaling-stroke', 'stroke-width': '0.8' }, A('aRp')));
+const TW = 441.97, TH = 220.99, tiles = [];
+for (let j = -8; j <= 10; j++) for (let i = -8; i <= 9; i++) {
+  if (!i && !j) continue;
+  tiles.push({ u: mk('use', { href: '#atile', visibility: 'hidden' }, A('atiles')), x: i * TW, y: j * TH, at: 4.95 + Math.min(Math.hypot(i * 2, j), 16) * 0.08 });
+}
+const cl = x => Math.max(0, Math.min(1, x)), seg = (t, a, b) => cl((t - a) / (b - a));
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const oX = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const oB = x => 1 + 2.5 * Math.pow(x - 1, 3) + 1.5 * Math.pow(x - 1, 2);
+const lerp = (a, b, u) => a + (b - a) * u;
+const ENTRY = [[0, 340, -8], [0, -340, 8], [340, 0, 0], [-340, 0, 0]];
+const DUR = 13.2;
+function frame(t) {
+  const u1 = io(seg(t, 2.6, 4.6)), u2 = io(seg(t, 4.7, 8.0));
+  let S = lerp(3.4, 2.0, u1); S = Math.exp(lerp(Math.log(S), Math.log(0.46), u2));
+  let cx = lerp(110.5, 221, u1), cy = 110.5;
+  const dr = Math.max(0, t - 7.6); cx += dr * dr / (dr + 2) * 40; cy += dr * dr / (dr + 2) * 24;
+  S *= lerp(1, 0.9, seg(t, 8, DUR));
+  A('acam').setAttribute('transform', `translate(960 540) scale(${S}) translate(${-cx} ${-cy})`);
+  Lp.forEach((p, k) => {
+    const v = oX(seg(t, 0.4 + k * 0.3, 1.6 + k * 0.3)), [dx, dy, r] = ENTRY[k];
+    p.setAttribute('transform', `translate(${dx * (1 - v)} ${dy * (1 - v)}) rotate(${r * (1 - v)} 110.495 331.475)`);
+    p.setAttribute('opacity', cl(v * 1.6));
+  });
+  const ur = io(seg(t, 2.8, 4.5));
+  A('aR').setAttribute('transform', `translate(${220.99 * ur} 0) rotate(${90 * ur} 110.495 110.485)`);
+  A('aR').setAttribute('opacity', t < 2.75 ? 0 : 1);
+  for (const T of tiles) {
+    const v = seg(t, T.at, T.at + 0.55);
+    if (v <= 0) { T.u.setAttribute('visibility', 'hidden'); continue; }
+    T.u.setAttribute('visibility', 'visible');
+    T.u.setAttribute('transform', `translate(${T.x + 220.99} ${T.y + 110.5}) scale(${oB(v)}) translate(-220.99 -110.5)`);
+  }
+  A('acirc').setAttribute('r', 380 * oX(seg(t, 8.6, 9.6)) * (1 - io(seg(t, 11.0, 11.7))));
+  const ls = lerp(2.4, 2.0, seg(t, 8.6, 11.7));
+  A('alens').setAttribute('transform', `translate(960 540) scale(${ls}) translate(-960 -540)`);
+  A('afade').setAttribute('opacity', Math.max(1 - seg(t, 0, 0.4), seg(t, 12.4, DUR)));
+}
+const slide = A('av').closest('.s');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let t0 = 0, raf = 0;
+function loop(now) {
+  if (!slide.classList.contains('on')) { raf = 0; return; }
+  frame(reduce.matches ? 11.9 : ((now - t0) / 1000) % DUR);
+  raf = requestAnimationFrame(loop);
+}
+new MutationObserver(() => {
+  if (slide.classList.contains('on') && !raf) { t0 = performance.now(); raf = requestAnimationFrame(loop); }
+}).observe(slide, { attributes: true, attributeFilter: ['class'] });
+frame(0);
+window.__anim = frame;
+}
+
+show(fromHash(), false);
+if (location.hash && location.hash !== '#1') { $('intro').hidden = true; }
+document.fonts && document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
